@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tau — docs → code</title>
+<link rel="stylesheet" href="tau-code-map/assets/map.css">
+<style>
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:0 0 26px; }
+  .card{
+    display:block; background:var(--paper); border:1px solid var(--grid-strong);
+    border-radius:6px; padding:24px 26px; box-shadow:0 24px 48px -32px var(--shadow);
+    border-bottom:1px solid var(--grid-strong);
+  }
+  .card:hover{ border-color:var(--accent); }
+  .card h2{
+    font-family:var(--serif); font-weight:400; font-style:italic; font-size:24px;
+    margin:0 0 8px; letter-spacing:-0.01em; color:var(--ink);
+  }
+  .card p{ margin:0 0 12px; font-size:15px; color:var(--ink); }
+  .card .stat{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .lede{ color:var(--ink-soft); font-size:18.5px; max-width:64ch; margin:0 0 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow"><span class="glyph-tau">&tau;</span> &nbsp; tau &mdash; tutorial fork</p>
+    <h1>The Tau docs, mapped to the code that implements them</h1>
+    <p class="lede">
+      The official docs explain <em>what</em> Tau does. These two documents show <em>where each
+      explanation lives in the source</em>, so you can read the prose and the implementation side
+      by side.
+    </p>
+  </header>
+
+  <div class="cards">
+    <a class="card" href="tau-code-map/">
+      <h2>Docs &rarr; code map</h2>
+      <p>
+        One card per docs <em>section</em>. &ldquo;Listing sessions&rdquo;, &ldquo;Resuming&rdquo;,
+        &ldquo;Branching from history&rdquo; each map to the functions behind them. Walking
+        &ldquo;Next&rdquo; follows the same chain as the real docs site.
+      </p>
+      <p class="stat">20 pages &middot; 125 sections &middot; 366 symbols</p>
+    </a>
+
+    <a class="card" href="tau-architecture-code-map.html">
+      <h2>Agent loop walkthrough</h2>
+      <p>
+        How streaming turns SSE bytes into typed events through four transformations, how tool
+        calling reassembles a call from JSON fragments and feeds the result back, and how the three
+        packages actually depend on each other.
+      </p>
+      <p class="stat">4 diagrams &middot; no external libraries</p>
+    </a>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><h2>About this fork</h2></div>
+    <p style="margin:0 0 14px">
+      This is a study copy of
+      <a href="https://github.com/huggingface/tau">huggingface/tau</a>, kept for learning how a
+      coding agent is built. Tau's harness is <em>Pi-compatible</em> &mdash; it preserves the
+      separation of concerns of <a href="https://github.com/badlogic/pi-mono">Pi</a>, the original
+      TypeScript coding agent.
+    </p>
+    <p style="margin:0 0 14px">
+      <strong>Use upstream for real work:</strong>
+      <a href="https://twotimespi.dev/">official docs</a> &middot;
+      <a href="https://pypi.org/project/tau-ai/">PyPI</a> &middot;
+      <a href="https://github.com/huggingface/tau/issues">issues</a>.
+      No <code>.py</code> file here differs from upstream.
+    </p>
+    <div class="secnote"><b>On accuracy</b>
+      Every path and line was verified against the source at commit
+      <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">720a730</a>
+      (Tau 0.3.5), and every code link is pinned to that commit so the anchors cannot drift.
+    </div>
+  </section>
+
+  <p class="foot">
+    Source: <a href="https://github.com/az9713/tau-tutorial">az9713/tau-tutorial</a> &middot;
+    upstream Tau is MIT-licensed, &copy; Alejandro AO.
+  </p>
+
+</div>
+</body>
+</html>

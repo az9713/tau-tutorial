@@ -45,6 +45,10 @@ packages = ["src/tau_ai", "src/tau_agent", "src/tau_coding"]
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# Tutorial-fork addition: the docs->code map generator is a standalone script whose
+# body is mostly long HTML and mapping-table literals. It is not packaged code, so it
+# is excluded from lint/format rather than reflowed into unreadable fragments.
+extend-exclude = ["tau-code-map"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
