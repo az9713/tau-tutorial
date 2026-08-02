@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration &amp; files — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Reference &nbsp;/&nbsp; page 15 of 20</p>
+    <h1>Configuration &amp; files</h1>
+    <p class="standfirst">Every file Tau reads or writes, and the precedence between them. The longest reference page and the one most exposed to drift.</p>
+    <a class="pagelink" href="https://twotimespi.dev/reference/configuration/">https://twotimespi.dev/reference/configuration/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Tau home</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#tau-home">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TauPaths</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L12">12</a></td><td>The single authority for every path.</td></tr>
+        <tr><td class="sym"><code>_slugify_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L104">104</a></td><td>Project path to directory name.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Network proxies</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#network-proxies">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>normalize_proxy_url()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/http.py">tau_ai/http.py</a></td><td>Rewrites generic <code>socks://</code> to <code>socks5://</code>, which httpx rejects otherwise.</td></tr>
+        <tr><td class="sym"><code>normalized_proxy_environment()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/http.py">tau_ai/http.py</a></td><td>Applies that fix around client construction.</td></tr>
+        <tr><td class="sym"><code>create_async_client()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/http.py">tau_ai/http.py</a></td><td>The wrapped httpx client.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Providers</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#providers">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ProviderSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L343">343</a></td><td><code>~/.tau/providers.json</code>.</td></tr>
+        <tr><td class="sym"><code>effective_catalog()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L133">133</a></td><td>Built-in plus user overlay.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Provider catalog overlays</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#provider-catalog-overlays">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>user_catalog_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L128">128</a></td><td>User level only — no project-level catalog, so a clone cannot redirect a base_url.</td></tr>
+        <tr><td class="sym"><code>_parse_catalog_text()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L190">190</a></td><td>Unknown keys rejected.</td></tr>
+        <tr><td class="sym"><code>_CatalogProvider</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L86">86</a></td><td>The overlay schema.</td></tr>
+        <tr><td class="sym"><code>_CatalogModelMetadata</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L68">68</a></td><td>Per-model overlay fields.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Anthropic prompt-cache compat keys</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#anthropic-prompt-cache-compat-keys">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>supportsCacheControl</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L1433">1433</a></td><td>Detected false for any non-api.anthropic.com base URL.</td></tr>
+        <tr><td class="sym"><code>supportsLongCacheRetention</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L1428">1428</a></td><td>Clamps the 1-hour TTL to 5 minutes.</td></tr>
+        <tr><td class="sym"><code>supportsCacheControlOnTools</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L1434">1434</a></td><td>Drops only the tool-schema breakpoint.</td></tr>
+        <tr><td class="sym"><code>resolution</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L1766-L1771">1766-1771</a></td><td>Where the three are read and applied.</td></tr>
+        <tr><td class="sym"><code>cache_control_on_tools</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/anthropic.py">tau_ai/anthropic.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/anthropic.py#L385">385</a></td><td>The wire-side consumer.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Provider preferences</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#provider-preferences">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ProviderSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L343">343</a></td><td>Headers, timeouts, retries.</td></tr>
+        <tr><td class="sym"><code>ScopedModelConfig</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L331">331</a></td><td>Per-scope model overrides.</td></tr>
+        <tr><td class="sym"><code>ProviderModelMetadata</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L66">66</a></td><td>Merged model metadata.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Shell settings</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#shell-settings">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ShellSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L18">18</a></td><td>Aliases and command prefix.</td></tr>
+        <tr><td class="sym"><code>shell_settings_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L30">30</a></td><td>Where they live.</td></tr>
+        <tr><td class="sym"><code>load_shell_settings()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L35">35</a></td><td>Reading.</td></tr>
+        <tr><td class="sym"><code>ShellConfigError</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L13">13</a></td><td>Malformed config.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">08</span>TUI settings</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#tui-settings">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TuiSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py">tau_coding/tui/config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py#L87">87</a></td><td>The settings object.</td></tr>
+        <tr><td class="sym"><code>tui_settings_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py">tau_coding/tui/config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py#L115">115</a></td><td>Location.</td></tr>
+        <tr><td class="sym"><code>TuiKeybindings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py">tau_coding/tui/config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py#L50">50</a></td><td>Binding overrides.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">09</span>Sessions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#sessions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TauPaths</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L12">12</a></td><td>Session directory resolution.</td></tr>
+        <tr><td class="sym"><code>SessionManager</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L98">98</a></td><td>What reads and writes there.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">10</span>Skills, prompts &amp; project context</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#skills-prompts--project-context">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>user_skills_dir()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L38">38</a></td><td><code>~/.tau/skills</code></td></tr>
+        <tr><td class="sym"><code>user_agents_skills_dir()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L53">53</a></td><td><code>~/.agents/skills</code></td></tr>
+        <tr><td class="sym"><code>project_skills_dir()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L70">70</a></td><td><code>&lt;cwd&gt;/.tau/skills</code></td></tr>
+        <tr><td class="sym"><code>project_agents_skills_dir()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L82">82</a></td><td><code>&lt;cwd&gt;/.agents/skills</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>Precedence runs low to high in that order; a later skill of the same name wins.</div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">11</span>Context</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/configuration/#context">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>estimate_context_usage()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py">tau_coding/context_window.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py#L173">173</a></td><td>The usage figure.</td></tr>
+        <tr><td class="sym"><code>auto_compaction_threshold_for_context_window()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py">tau_coding/context_window.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py#L166">166</a></td><td>The automatic trigger.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="keybindings.html"><span class="dir">&larr; Previous</span>Keyboard shortcuts</a>
+    <a class="next" href="tools.html"><span class="dir">Next &rarr;</span>Built-in tools</a>
+  </nav>
+
+  <p class="foot">11 sections &middot; 34 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

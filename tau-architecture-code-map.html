@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tau: architecture &rarr; code</title>
+<style>html,body{margin:0;padding:0;}</style>
+</head>
+<body>
+<title>Tau: architecture → code</title>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,800;1,400&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap");
+
+:root{
+  --ground:#FFFFFF;
+  --grid:#DCE4F2;
+  --grid-strong:#C9D6EE;
+  --ink:#13213C;
+  --ink-soft:#54607A;
+  --accent:#1B3FA0;
+  --red:#D6435B;
+  --green:#1F8A5F;
+  --paper-edge:#EEF2FA;
+  --paper:#FFFFFF;
+  --code-bg:#0E1A30;
+  --code-fg:#D7E0F4;
+  --shadow:rgba(19,33,60,.28);
+  --shadow-deep:rgba(19,33,60,.5);
+
+  --serif:"Spectral", Georgia, "Times New Roman", serif;
+  --grotesk:"Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+  --hand:"Caveat","Segoe Print",cursive;
+
+  --cell:28px;
+  --maxw:1080px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0B1424;
+    --grid:#18294A;
+    --grid-strong:#25396180;
+    --ink:#DFE7F7;
+    --ink-soft:#93A2C2;
+    --accent:#88A8F5;
+    --red:#F0748A;
+    --green:#4FC48D;
+    --paper-edge:#16233D;
+    --paper:#101C31;
+    --code-bg:#070E1B;
+    --code-fg:#CBD8F2;
+    --shadow:rgba(0,0,0,.55);
+    --shadow-deep:rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B1424;
+  --grid:#18294A;
+  --grid-strong:#25396180;
+  --ink:#DFE7F7;
+  --ink-soft:#93A2C2;
+  --accent:#88A8F5;
+  --red:#F0748A;
+  --green:#4FC48D;
+  --paper-edge:#16233D;
+  --paper:#101C31;
+  --code-bg:#070E1B;
+  --code-fg:#CBD8F2;
+  --shadow:rgba(0,0,0,.55);
+  --shadow-deep:rgba(0,0,0,.7);
+}
+:root[data-theme="light"]{
+  --ground:#FFFFFF;
+  --grid:#DCE4F2;
+  --grid-strong:#C9D6EE;
+  --ink:#13213C;
+  --ink-soft:#54607A;
+  --accent:#1B3FA0;
+  --red:#D6435B;
+  --green:#1F8A5F;
+  --paper-edge:#EEF2FA;
+  --paper:#FFFFFF;
+  --code-bg:#0E1A30;
+  --code-fg:#D7E0F4;
+  --shadow:rgba(19,33,60,.28);
+  --shadow-deep:rgba(19,33,60,.5);
+}
+
+*, *::before, *::after{ box-sizing:border-box; }
+
+.tau-page{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:var(--cell) var(--cell), var(--cell) var(--cell);
+  position:relative;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+.tau-page::before{
+  content:"";
+  position:fixed; inset:0;
+  background:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%);
+  pointer-events:none; z-index:0;
+}
+@media (prefers-color-scheme: dark){
+  .tau-page::before{ background:radial-gradient(120% 80% at 50% -10%, rgba(40,64,110,.35), rgba(0,0,0,0) 60%); }
+}
+:root[data-theme="dark"] .tau-page::before{ background:radial-gradient(120% 80% at 50% -10%, rgba(40,64,110,.35), rgba(0,0,0,0) 60%); }
+:root[data-theme="light"] .tau-page::before{ background:radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%); }
+
+.tau-page::after{
+  content:"";
+  position:fixed; top:0; bottom:0;
+  left:calc(var(--cell) * 3 + 1px);
+  width:1.5px;
+  background:var(--red);
+  opacity:.45;
+  pointer-events:none; z-index:1;
+}
+@media (max-width:720px){
+  .tau-page::after{ left:calc(var(--cell) * 1.5); }
+}
+
+.wrap{
+  position:relative; z-index:2;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 32px;
+}
+@media (max-width:720px){ .wrap{ padding:0 22px; } }
+
+.tau-page a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--grid-strong); }
+.tau-page a:hover{ border-color:var(--accent); }
+.tau-page a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+.eyebrow{
+  font-family:var(--grotesk); font-weight:500; font-size:12.5px;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft);
+  margin:0 0 14px;
+}
+.glyph-tau{ font-family:var(--math); font-style:italic; color:var(--accent); }
+
+/* ---- masthead ---- */
+.masthead{ padding:64px 0 26px; }
+.masthead h1{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(32px,5.4vw,46px); line-height:1.12;
+  letter-spacing:-0.015em; margin:0 0 14px; text-wrap:balance;
+}
+.masthead .standfirst{
+  color:var(--ink-soft); font-size:19px; max-width:64ch; margin:0 0 22px;
+}
+.meta-strip{
+  display:flex; flex-wrap:wrap; gap:8px 10px;
+  font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+  padding-top:18px; border-top:1px solid var(--grid-strong);
+}
+.meta-strip span{
+  border:1px solid var(--grid-strong); border-radius:2px; padding:2px 8px;
+}
+
+/* ---- paper reading surface ---- */
+.paper{
+  background:var(--paper);
+  border:1px solid var(--grid-strong);
+  border-radius:6px;
+  padding:44px 48px 48px;
+  box-shadow:0 24px 48px -32px var(--shadow);
+  margin-bottom:34px;
+}
+@media (max-width:860px){ .paper{ padding:28px 22px 32px; } }
+
+.paper h2{
+  font-family:var(--serif); font-weight:400; font-style:italic;
+  font-size:28px; letter-spacing:-0.01em;
+  margin:48px 0 8px; padding-top:32px;
+  border-top:1px solid var(--grid-strong);
+  text-wrap:balance;
+}
+.paper h2:first-child{ border-top:none; padding-top:0; margin-top:0; }
+.paper h3{
+  font-family:var(--grotesk); font-weight:600; font-size:18px;
+  margin:34px 0 10px; letter-spacing:.01em;
+}
+.paper h4{
+  font-family:var(--grotesk); font-weight:600; font-size:13px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);
+  margin:26px 0 10px;
+}
+.paper p{ margin:0 0 18px; }
+.paper ul, .paper ol{ margin:0 0 18px; padding-left:1.35em; }
+.paper li{ margin:0 0 8px; }
+.paper strong{ font-weight:600; }
+.lede{ color:var(--ink-soft); font-size:17.5px; margin:0 0 26px; max-width:66ch; }
+
+code{
+  font-family:var(--mono); font-size:.85em; background:var(--paper-edge);
+  border:1px solid var(--grid-strong); border-radius:3px; padding:1px 5px;
+  overflow-wrap:break-word;
+}
+pre{
+  background:var(--code-bg); color:var(--code-fg); border-radius:8px;
+  padding:20px 22px; overflow-x:auto; margin:0 0 22px;
+  box-shadow:0 20px 44px -30px var(--shadow-deep);
+}
+pre code{
+  background:none; border:none; padding:0;
+  font-size:13.5px; line-height:1.7; color:inherit; white-space:pre;
+}
+.c-com{ color:#7E8FB4; font-style:italic; }
+.c-key{ color:#F0748A; }
+.c-fn{ color:#8FD0FF; }
+.c-str{ color:#9BE3B4; }
+.c-num{ color:#E2B87F; }
+
+/* ---- tables ---- */
+.table-scroll{ overflow-x:auto; margin:0 0 24px; }
+table{
+  width:100%; border-collapse:collapse; font-size:15px;
+  font-family:var(--serif); min-width:520px;
+}
+th, td{
+  text-align:left; padding:10px 14px;
+  border-bottom:1px solid var(--grid-strong);
+  vertical-align:top;
+}
+th{
+  font-family:var(--grotesk); font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-soft); font-weight:600;
+  white-space:nowrap;
+}
+td code{ font-size:.86em; white-space:nowrap; }
+.num{ font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+
+/* ---- admonitions ---- */
+.admonition{
+  border-left:3px solid var(--accent);
+  background:color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius:0 6px 6px 0;
+  padding:14px 20px; margin:0 0 22px;
+}
+.admonition-title{
+  margin:0 0 8px; font-family:var(--grotesk); font-weight:600; font-size:12.5px;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--accent);
+}
+.admonition p:last-child{ margin-bottom:0; }
+.admonition-caution{ border-left-color:var(--red); background:color-mix(in srgb, var(--red) 7%, transparent); }
+.admonition-caution .admonition-title{ color:var(--red); }
+.admonition-tip{ border-left-color:var(--green); background:color-mix(in srgb, var(--green) 8%, transparent); }
+.admonition-tip .admonition-title{ color:var(--green); }
+
+/* ---- handwritten margin note ---- */
+.margin-note{
+  font-family:var(--hand); font-size:21px; line-height:1.25;
+  color:var(--red); opacity:.9; margin:-6px 0 22px; padding-left:18px;
+  border-left:0;
+}
+.margin-note::before{ content:"↳ "; opacity:.6; }
+
+/* ---- layer stack visual ---- */
+.stack{
+  display:flex; flex-direction:column; gap:0; margin:8px 0 10px;
+}
+.layer-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 62px;
+  align-items:stretch; gap:0;
+}
+.layer-box{
+  border:1px solid var(--grid-strong); border-left:4px solid var(--lc, var(--accent));
+  border-radius:5px; background:var(--paper-edge);
+  padding:14px 18px;
+}
+.layer-box .lb-name{
+  font-family:var(--mono); font-size:15px; font-weight:500; color:var(--lc, var(--accent));
+}
+.layer-box .lb-role{
+  font-family:var(--grotesk); font-size:12.5px; color:var(--ink-soft);
+  letter-spacing:.02em; margin-top:2px;
+}
+.layer-box .lb-body{ font-size:14.5px; color:var(--ink); margin-top:8px; }
+.layer-gap{
+  grid-column:1 / -1;
+  display:flex; align-items:center; gap:12px;
+  padding:8px 0 8px 18px; min-height:44px;
+}
+.arrow-line{
+  font-family:var(--mono); font-size:13px; color:var(--ink-soft);
+  display:inline-flex; align-items:center; gap:9px;
+}
+.arrow-glyph{ color:var(--accent); font-size:17px; line-height:1; }
+.arrow-note{ font-family:var(--grotesk); font-size:12.5px; color:var(--ink-soft); }
+.count-pill{
+  font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+  border:1px solid var(--grid-strong); border-radius:11px; padding:1px 9px;
+  white-space:nowrap;
+}
+.layer-metrics{
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+  border-top:1px solid transparent; padding-left:12px; text-align:right;
+}
+
+/* ---- pipeline visual ---- */
+.pipeline{
+  display:grid; gap:0; margin:14px 0 26px;
+  grid-template-columns:1fr;
+}
+.stage{
+  border:1px solid var(--grid-strong); border-radius:6px;
+  background:var(--paper-edge); padding:14px 18px;
+  display:grid; grid-template-columns:34px minmax(0,1fr); gap:14px; align-items:start;
+}
+.stage-idx{
+  font-family:var(--mono); font-size:12px; color:var(--ground);
+  background:var(--sc, var(--accent)); border-radius:50%;
+  width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+  margin-top:3px; font-weight:500;
+}
+.stage-type{ font-family:var(--mono); font-size:13.5px; color:var(--sc, var(--accent)); font-weight:500; overflow-wrap:anywhere; }
+.stage-where{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:3px; overflow-wrap:anywhere; }
+.stage-desc{ font-size:14.5px; margin-top:7px; color:var(--ink); }
+.pipe-join{
+  display:flex; align-items:center; gap:10px;
+  padding:7px 0 7px 46px; color:var(--ink-soft);
+  font-family:var(--grotesk); font-size:12.5px;
+}
+.pipe-join .bar{ color:var(--accent); font-size:15px; font-family:var(--mono); }
+
+/* ---- loop visual ---- */
+.loopviz{
+  border:1px solid var(--grid-strong); border-radius:6px;
+  background:var(--paper-edge); padding:22px 24px; margin:14px 0 24px;
+}
+.loop-step{
+  display:grid; grid-template-columns:26px minmax(0,1fr); gap:14px;
+  padding:9px 0; align-items:start;
+}
+.loop-dot{
+  width:11px; height:11px; border-radius:50%; background:var(--dc, var(--accent));
+  margin:7px 0 0 7px;
+}
+.loop-rail{
+  border-left:1.5px dashed var(--grid-strong);
+  margin-left:12px; padding:2px 0 2px 27px;
+  font-family:var(--grotesk); font-size:12.5px; color:var(--ink-soft);
+}
+.loop-title{ font-family:var(--grotesk); font-weight:600; font-size:14.5px; }
+.loop-src{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:1px; }
+.loop-desc{ font-size:14.5px; margin-top:5px; }
+.loop-back{
+  margin-top:14px; padding-top:14px; border-top:1px dashed var(--grid-strong);
+  font-family:var(--grotesk); font-size:13px; color:var(--accent);
+  display:flex; align-items:center; gap:9px;
+}
+.loop-back .curl{ font-family:var(--mono); font-size:16px; }
+
+/* ---- sequence lanes ---- */
+.seq{ margin:14px 0 26px; }
+.seq-row{
+  display:grid; grid-template-columns:132px minmax(0,1fr);
+  gap:0; align-items:stretch;
+}
+.seq-lane{
+  font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+  padding:14px 12px 14px 0; text-align:right;
+  border-right:2px solid var(--grid-strong);
+  display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:3px;
+}
+.seq-lane b{ font-weight:500; color:var(--lc, var(--accent)); font-size:12.5px; }
+.seq-body{ padding:14px 0 14px 20px; position:relative; }
+.seq-body::before{
+  content:""; position:absolute; left:-6px; top:50%;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--lc, var(--accent)); transform:translateY(-50%);
+}
+.seq-act{ font-family:var(--grotesk); font-weight:600; font-size:14.5px; }
+.seq-detail{ font-size:14px; color:var(--ink); margin-top:4px; }
+.seq-src{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:4px; overflow-wrap:anywhere; }
+
+/* ---- two-col ---- */
+.cols2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin:0 0 24px; }
+.mini{
+  border:1px solid var(--grid-strong); border-radius:6px;
+  padding:16px 18px; background:var(--paper-edge);
+}
+.mini h5{
+  font-family:var(--grotesk); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-soft); margin:0 0 8px; font-weight:600;
+}
+.mini p{ margin:0; font-size:14.5px; }
+.mini .big{
+  font-family:var(--mono); font-size:26px; color:var(--accent);
+  font-variant-numeric:tabular-nums; line-height:1.1; margin-bottom:4px;
+}
+
+/* ---- footer ---- */
+.page-foot{
+  margin-top:12px; padding-top:22px; border-top:1px solid var(--grid-strong);
+  font-family:var(--grotesk); font-size:13px; color:var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .tau-page a{ transition:border-color .18s ease, color .18s ease; }
+}
+</style>
+
+<div class="tau-page">
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Tau internals · code map</p>
+    <h1><span class="glyph-tau">τ</span> Architecture, mapped to the code that implements it</h1>
+    <p class="standfirst">
+      Three packages, one loop. This traces the agent loop — streaming, tool calling, and the
+      event contract — from the wire bytes up to the terminal, naming the actual file and line
+      that does each job.
+    </p>
+    <div class="meta-strip">
+      <span>tau 0.3.5</span>
+      <span>commit 720a730</span>
+      <span>90 .py files</span>
+      <span>36,414 lines</span>
+      <span>read against src/ — not from docs</span>
+    </div>
+  </header>
+
+  <!-- ============ THE THREE LAYERS ============ -->
+  <section class="paper">
+    <h2>The three layers</h2>
+    <p class="lede">
+      Tau's central design idea is a boundary: the reusable agent "brain" knows nothing about
+      terminals, file paths, or rendering. Each package answers exactly one question.
+    </p>
+
+    <div class="stack">
+
+      <div class="layer-row">
+        <div class="layer-box" style="--lc:var(--accent)">
+          <div class="lb-name">tau_coding</div>
+          <div class="lb-role">the application you actually run</div>
+          <div class="lb-body">
+            CLI, Textual TUI, the four coding tools, provider config and OAuth, skills,
+            extensions, sessions on disk. Everything that makes Tau <em>a coding agent</em>
+            rather than an agent library.
+          </div>
+        </div>
+        <div class="layer-metrics">58 files<br>29,771 ln</div>
+      </div>
+
+      <div class="layer-gap">
+        <span class="arrow-line"><span class="arrow-glyph">↓</span> imports</span>
+        <span class="count-pill">27 files import tau_agent</span>
+        <span class="count-pill">10 import tau_ai</span>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-box" style="--lc:var(--red)">
+          <div class="lb-name">tau_ai</div>
+          <div class="lb-role">talking to models</div>
+          <div class="lb-body">
+            One adapter per provider — Anthropic, OpenAI-compatible, Google, Mistral, the
+            OpenAI Codex transport, plus a deterministic fake for tests. Turns each vendor's
+            SSE wire format into Tau's canonical event stream.
+          </div>
+        </div>
+        <div class="layer-metrics">17 files<br>4,891 ln</div>
+      </div>
+
+      <div class="layer-gap">
+        <span class="arrow-line"><span class="arrow-glyph">↓</span> imports</span>
+        <span class="count-pill">13 of 17 files import tau_agent</span>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-box" style="--lc:var(--green)">
+          <div class="lb-name">tau_agent</div>
+          <div class="lb-role">the portable brain — and the contract owner</div>
+          <div class="lb-body">
+            The loop, the harness, messages, tools, events, session storage. Imports nothing
+            from the other two packages. This is the bottom of the stack, not the middle.
+          </div>
+        </div>
+        <div class="layer-metrics">15 files<br>1,752 ln</div>
+      </div>
+
+    </div>
+
+    <p class="margin-note">tau_agent is the floor everything else stands on</p>
+
+    <div class="admonition admonition-caution">
+      <p class="admonition-title">The published arrow points the wrong way</p>
+      <p>
+        <code>README.md:35</code> and <code>website/content/internals/architecture.md:13</code>
+        both draw the dependency chain as <code>tau_coding → tau_agent → tau_ai</code>, and the
+        website adds in prose: <em>"Dependencies only point one way: tau_coding → tau_agent → tau_ai."</em>
+      </p>
+      <p>
+        The import graph says otherwise. <code>tau_agent</code> contains <strong>zero</strong> imports
+        of <code>tau_ai</code>. Meanwhile <code>tau_ai</code> imports <code>tau_agent</code> in
+        <strong>13 of its 17 files</strong>, across 26 import statements. The true chain is
+        <code>tau_coding → tau_ai → tau_agent</code>.
+      </p>
+      <p>
+        The <em>spirit</em> of the claim is intact — <code>tau_agent</code> really is UI-free and
+        portable, and dependencies really do flow one way. Only the middle arrow is reversed.
+      </p>
+    </div>
+
+    <h3>Why it points that way</h3>
+    <p>
+      Because <code>tau_agent</code> owns the contract that providers implement. Two files in
+      <code>tau_ai</code> are nothing but re-exports of it:
+    </p>
+<pre><code><span class="c-com"># src/tau_ai/provider.py — the entire file, 5 lines</span>
+<span class="c-key">from</span> tau_agent.provider <span class="c-key">import</span> CancellationToken, ModelProvider
+__all__ = [<span class="c-str">"CancellationToken"</span>, <span class="c-str">"ModelProvider"</span>]
+
+<span class="c-com"># src/tau_ai/events.py — re-exports all 12 assistant stream events</span>
+<span class="c-key">from</span> tau_agent.provider_events <span class="c-key">import</span> (
+    AssistantStartEvent, TextDeltaEvent, ToolCallEndEvent, ...
+)</code></pre>
+    <p>
+      So a provider adapter is defined by the brain, not the other way round. That is what lets
+      you swap Anthropic for a local gateway without the loop noticing.
+    </p>
+  </section>
+
+  <!-- ============ LAYER MAPS ============ -->
+  <section class="paper">
+    <h2>What lives where</h2>
+
+    <h3><code>tau_agent</code> — 1,752 lines, the whole brain</h3>
+    <p>Small enough to read in an afternoon. That is deliberate.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>File</th><th class="num">Lines</th><th>Owns</th></tr></thead>
+      <tbody>
+        <tr><td><code>loop.py</code></td><td class="num">318</td><td>The agent loop itself: <code>run_agent_loop()</code>, tool dispatch, turn bookkeeping.</td></tr>
+        <tr><td><code>messages.py</code></td><td class="num">277</td><td>Every message and content type — <code>UserMessage</code>, <code>AssistantMessage</code>, <code>ToolCall</code>, <code>ToolResultMessage</code>, <code>TextContent</code>, <code>ThinkingContent</code>, <code>ImageContent</code>.</td></tr>
+        <tr><td><code>harness.py</code></td><td class="num">244</td><td><code>AgentHarness</code>: holds conversation state, the steering and follow-up queues, cancellation, and listeners.</td></tr>
+        <tr><td><code>tools.py</code></td><td class="num">118</td><td><code>AgentTool</code> (a frozen dataclass) and <code>AgentToolResult</code>.</td></tr>
+        <tr><td><code>provider_events.py</code></td><td class="num">—</td><td>The 12 assistant-stream events every provider must speak.</td></tr>
+        <tr><td><code>events.py</code></td><td class="num">87</td><td>The 10 agent-level events a frontend consumes.</td></tr>
+        <tr><td><code>provider.py</code></td><td class="num">32</td><td><code>ModelProvider</code> and <code>CancellationToken</code> — two Protocols, nothing else.</td></tr>
+        <tr><td><code>session/</code></td><td class="num">—</td><td>Session primitives: JSONL storage, in-memory store, entry tree.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3><code>tau_ai</code> — 4,891 lines, one file per vendor</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>File</th><th class="num">Lines</th><th>Owns</th></tr></thead>
+      <tbody>
+        <tr><td><code>openai_compatible.py</code></td><td class="num">1,240</td><td>The workhorse: chat-completions <em>and</em> the newer responses API, used by most providers.</td></tr>
+        <tr><td><code>anthropic.py</code></td><td class="num">708</td><td>Anthropic Messages API, including prompt-cache breakpoints.</td></tr>
+        <tr><td><code>stream.py</code></td><td class="num">208</td><td><code>canonicalize_provider_stream()</code> — the bridge that turns raw parser output into canonical events.</td></tr>
+        <tr><td><code>google.py</code>, <code>mistral.py</code>, <code>openai_codex.py</code></td><td class="num">—</td><td>Additional transports.</td></tr>
+        <tr><td><code>fake.py</code></td><td class="num">—</td><td>A scripted provider so tests never touch a network.</td></tr>
+        <tr><td><code>http.py</code>, <code>retry.py</code>, <code>http_errors.py</code></td><td class="num">—</td><td>httpx client construction, proxy normalization, retry policy.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3><code>tau_coding</code> — 29,771 lines, 82% of the codebase</h3>
+    <p>
+      The size ratio is the architecture's argument in one number: the reusable agent core is
+      <strong>1,752 lines</strong>; making it a usable product costs <strong>17×</strong> that.
+    </p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>File</th><th class="num">Lines</th><th>Owns</th></tr></thead>
+      <tbody>
+        <tr><td><code>session.py</code></td><td class="num">2,704</td><td><code>CodingSession</code> — wires provider + tools + system prompt into an <code>AgentHarness</code>, adds compaction, branching, stats.</td></tr>
+        <tr><td><code>tools.py</code></td><td class="num">—</td><td>The four built-in tools and their JSON schemas.</td></tr>
+        <tr><td><code>data/catalog.toml</code></td><td class="num">6,856</td><td>The provider/model catalog — 28 providers with context windows, pricing, thinking levels.</td></tr>
+        <tr><td><code>tui/</code></td><td class="num">—</td><td>Textual app, adapter, state, autocomplete, themes.</td></tr>
+        <tr><td><code>cli.py</code>, <code>commands.py</code></td><td class="num">—</td><td>Entry point and slash commands.</td></tr>
+        <tr><td><code>oauth*.py</code> (6 files)</td><td class="num">—</td><td>Device flow, Anthropic and GitHub Copilot subscription login.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ THE LOOP ============ -->
+  <section class="paper">
+    <h2>The agent loop</h2>
+    <p class="lede">
+      Ask the model. Stream the answer. If it wants a tool, run the tool, hand back the result,
+      ask again. Repeat until it stops asking. All of it is one async generator —
+      <code>run_agent_loop()</code> at <code>src/tau_agent/loop.py:44</code>.
+    </p>
+
+    <p>
+      The function is an <code>AsyncIterator[AgentEvent]</code>. It never returns a value and
+      never renders anything; it <em>yields</em> events as they happen. That single choice is
+      what makes the same loop drive print mode, the TUI, or a frontend you write yourself.
+    </p>
+
+    <div class="loopviz">
+      <div class="loop-step">
+        <div class="loop-dot" style="--dc:var(--ink-soft)"></div>
+        <div>
+          <div class="loop-title">Seed the conversation</div>
+          <div class="loop-src">loop.py:60–68</div>
+          <div class="loop-desc">Append the user's prompt to <code>messages</code>, emit <code>AgentStartEvent</code> then <code>TurnStartEvent</code>.</div>
+        </div>
+      </div>
+      <div class="loop-rail">while has_more_tools or pending:</div>
+
+      <div class="loop-step">
+        <div class="loop-dot" style="--dc:var(--red)"></div>
+        <div>
+          <div class="loop-title">Ask the model, stream the reply</div>
+          <div class="loop-src">loop.py:113–125 → _assistant_events() at :189</div>
+          <div class="loop-desc">
+            Consume the provider's stream, re-emitting each chunk as a <code>MessageUpdateEvent</code>.
+            The loop watches for the terminal <code>MessageEndEvent</code> to capture the finished
+            <code>AssistantMessage</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="loop-step">
+        <div class="loop-dot" style="--dc:var(--ink-soft)"></div>
+        <div>
+          <div class="loop-title">Did it ask for tools?</div>
+          <div class="loop-src">loop.py:140–141</div>
+          <div class="loop-desc">
+            <code>calls = list(assistant.tool_calls)</code> then
+            <code>has_more_tools = bool(calls)</code>. That one boolean is the entire
+            continue-or-stop decision.
+          </div>
+        </div>
+      </div>
+
+      <div class="loop-step">
+        <div class="loop-dot" style="--dc:var(--green)"></div>
+        <div>
+          <div class="loop-title">Run each tool, append each result</div>
+          <div class="loop-src">loop.py:142–156 → _execute_tool_call() at :225</div>
+          <div class="loop-desc">
+            Every <code>ToolResultMessage</code> is appended to <code>messages</code> as it is
+            produced — so the next request already contains it.
+          </div>
+        </div>
+      </div>
+
+      <div class="loop-step">
+        <div class="loop-dot" style="--dc:var(--ink-soft)"></div>
+        <div>
+          <div class="loop-title">Close the turn</div>
+          <div class="loop-src">loop.py:158–160</div>
+          <div class="loop-desc">
+            Emit <code>TurnEndEvent</code>, increment the counter, drain any steering messages
+            the user typed while the model was working.
+          </div>
+        </div>
+      </div>
+
+      <div class="loop-back"><span class="curl">↺</span> if tools ran, loop again — the model now sees their output</div>
+    </div>
+
+    <h3>The two nested loops</h3>
+    <p>
+      There are two <code>while</code>s, and they do different jobs. The inner one runs turns
+      until the model stops requesting tools. The outer one exists only so queued follow-up
+      messages can restart the whole thing.
+    </p>
+<pre><code><span class="c-com"># src/tau_agent/loop.py:85–166 (structure, comments added)</span>
+<span class="c-key">while</span> <span class="c-key">True</span>:                                   <span class="c-com"># outer: follow-ups</span>
+    has_more_tools = <span class="c-key">True</span>
+    <span class="c-key">while</span> has_more_tools <span class="c-key">or</span> pending:          <span class="c-com"># inner: turns</span>
+
+        assistant = <span class="c-key">None</span>
+        <span class="c-key">async for</span> event <span class="c-key">in</span> _assistant_events(...):
+            <span class="c-key">yield</span> event                        <span class="c-com"># stream out live</span>
+            <span class="c-key">if</span> isinstance(event, MessageEndEvent) ...:
+                assistant = event.message      <span class="c-com"># keep the final one</span>
+
+        messages.append(assistant)
+        <span class="c-key">if</span> assistant.stop_reason <span class="c-key">in</span> {<span class="c-str">"error"</span>, <span class="c-str">"aborted"</span>}:
+            <span class="c-key">yield</span> AgentEndEvent(messages=new_messages)
+            <span class="c-key">return</span>                             <span class="c-com"># bail, don't retry</span>
+
+        calls = list(assistant.tool_calls)
+        has_more_tools = bool(calls)           <span class="c-com"># ← the whole decision</span>
+        <span class="c-key">for</span> call <span class="c-key">in</span> calls:
+            <span class="c-key">async for</span> event <span class="c-key">in</span> _execute_tool_call(call, ...):
+                <span class="c-key">yield</span> event
+                <span class="c-key">if</span> isinstance(event, MessageEndEvent) ...:
+                    messages.append(event.message)   <span class="c-com"># result → context</span>
+
+        <span class="c-key">yield</span> TurnEndEvent(message=assistant, tool_results=tool_results)
+        turn += <span class="c-num">1</span>
+        pending = tuple(get_steering_messages() <span class="c-key">or</span> ())
+
+    follow_ups = tuple(get_follow_up_messages() <span class="c-key">or</span> ())
+    <span class="c-key">if</span> follow_ups:
+        pending = follow_ups
+        <span class="c-key">continue</span>                              <span class="c-com"># restart inner loop</span>
+    <span class="c-key">break</span></code></pre>
+
+    <div class="admonition">
+      <p class="admonition-title">Steering vs. follow-up</p>
+      <p>
+        <strong>Steering</strong> messages are injected <em>between turns while the agent is still
+        working</em> — you type mid-run and the model sees it on its next request.
+        <strong>Follow-ups</strong> only fire once the agent has fully settled, restarting the loop.
+        Both are drained through callbacks (<code>get_steering_messages</code>,
+        <code>get_follow_up_messages</code>) so the loop never owns a queue — the harness does.
+      </p>
+    </div>
+
+    <h3>One subtlety worth knowing</h3>
+    <p>
+      A failed turn is kept in history but hidden from the model. <code>_provider_context()</code>
+      (<code>loop.py:171</code>) filters out empty errored or aborted assistant messages before
+      each request, because providers reject an assistant turn with no content — while Tau still
+      wants the failure on disk for diagnostics.
+    </p>
+  </section>
+
+  <!-- ============ STREAMING ============ -->
+  <section class="paper">
+    <h2>How streaming actually works</h2>
+    <p class="lede">
+      Text arrives from the network as SSE lines and reaches the screen as typed events. It is
+      transformed four times, and each transformation exists to erase a vendor difference.
+    </p>
+
+    <div class="pipeline">
+
+      <div class="stage" style="--sc:var(--red)">
+        <div class="stage-idx">1</div>
+        <div>
+          <div class="stage-type">raw SSE lines</div>
+          <div class="stage-where">src/tau_ai/anthropic.py:216 — <code>async for line in response.aiter_lines()</code></div>
+          <div class="stage-desc">
+            An open HTTP response, read line by line. <code>_parse_sse_line()</code> strips the
+            <code>data:</code> prefix; each payload is JSON with a <code>type</code> field —
+            <code>message_start</code>, <code>content_block_delta</code>, <code>message_delta</code>.
+            Cancellation is checked on <em>every</em> line, so Esc stops the stream mid-flight.
+          </div>
+        </div>
+      </div>
+      <div class="pipe-join"><span class="bar">│</span> vendor-specific JSON, one shape per provider</div>
+
+      <div class="stage" style="--sc:var(--red)">
+        <div class="stage-idx">2</div>
+        <div>
+          <div class="stage-type">ProviderEvent</div>
+          <div class="stage-where">src/tau_ai/_provider_events.py — internal, never public</div>
+          <div class="stage-desc">
+            A small private vocabulary: <code>ProviderTextDeltaEvent</code>,
+            <code>ProviderThinkingDeltaEvent</code>, <code>ProviderToolCallEvent</code>,
+            <code>ProviderResponseEndEvent</code>, <code>ProviderErrorEvent</code>,
+            <code>ProviderRetryEvent</code>. Each adapter's job is to emit these and nothing more.
+          </div>
+        </div>
+      </div>
+      <div class="pipe-join"><span class="bar">│</span> canonicalize_provider_stream() — stream.py:88</div>
+
+      <div class="stage" style="--sc:var(--accent)">
+        <div class="stage-idx">3</div>
+        <div>
+          <div class="stage-type">AssistantMessageEvent</div>
+          <div class="stage-where">src/tau_agent/provider_events.py — 12 event types</div>
+          <div class="stage-desc">
+            The canonical contract. Deltas are grouped into indexed content blocks with proper
+            <code>*Start</code> / <code>*Delta</code> / <code>*End</code> bracketing, so a
+            consumer always knows which block it is inside.
+          </div>
+        </div>
+      </div>
+      <div class="pipe-join"><span class="bar">│</span> _assistant_events() — loop.py:189</div>
+
+      <div class="stage" style="--sc:var(--green)">
+        <div class="stage-idx">4</div>
+        <div>
+          <div class="stage-type">AgentEvent</div>
+          <div class="stage-where">src/tau_agent/events.py — 10 event types</div>
+          <div class="stage-desc">
+            What a frontend consumes. The 12 provider events collapse to three:
+            <code>AssistantStartEvent</code> → <code>MessageStartEvent</code>,
+            <code>AssistantDone/Error</code> → <code>MessageEndEvent</code>, and
+            <em>everything else</em> → <code>MessageUpdateEvent</code> with the original event
+            attached.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>The block-switching trick</h3>
+    <p>
+      A model can interleave thinking, text, and tool calls in one response. Stage 3 tracks two
+      variables — <code>active_index</code> and <code>active_kind</code> — and whenever the channel
+      changes it closes the open block before opening the next:
+    </p>
+<pre><code><span class="c-com"># src/tau_ai/stream.py:119–135</span>
+<span class="c-key">if</span> isinstance(event, ProviderTextDeltaEvent):
+    <span class="c-key">if</span> active_kind != <span class="c-str">"text"</span>:                 <span class="c-com"># channel changed</span>
+        <span class="c-key">async for</span> end_event <span class="c-key">in</span> _end_active_block(partial, active_index):
+            <span class="c-key">yield</span> end_event                    <span class="c-com"># close thinking block</span>
+        active_index = len(partial.content)
+        active_kind = <span class="c-str">"text"</span>
+        partial.content.append(TextContent(text=<span class="c-str">""</span>))
+        <span class="c-key">yield</span> TextStartEvent(content_index=active_index, partial=_snapshot(partial))
+    block.text += event.delta                  <span class="c-com"># mutate accumulator</span>
+    <span class="c-key">yield</span> TextDeltaEvent(content_index=active_index, delta=event.delta,
+                         partial=_snapshot(partial))</code></pre>
+
+    <div class="admonition admonition-tip">
+      <p class="admonition-title">Every event carries the whole message so far</p>
+      <p>
+        Note <code>partial=_snapshot(partial)</code> — and <code>_snapshot()</code> is
+        <code>message.model_copy(deep=True)</code> (<code>stream.py:40</code>). Each event ships a
+        full <em>deep copy</em> of the message-in-progress, not just the delta.
+      </p>
+      <p>
+        That is why the TUI can redraw from any single event without keeping its own accumulator,
+        and why a frontend that drops events still renders correctly. The cost is a deep copy per
+        token — a deliberate trade of CPU for renderer simplicity.
+      </p>
+    </div>
+
+    <h3>Ordering is defended at the end</h3>
+    <p>
+      When the response closes, the parser's own final message is <em>not</em> trusted for content
+      order. <code>stream.py:177–184</code> keeps the streamed block order and takes only metadata
+      and usage from the parser — with the comment: <em>"Preserve the exact streamed content order.
+      The parser's final message remains authoritative only for response metadata/usage."</em>
+    </p>
+    <p>
+      There is also a guaranteed terminal event. If a stream ends without one,
+      <code>stream.py:203–208</code> synthesizes an <code>AssistantErrorEvent</code> reading
+      <em>"Provider stream ended without a terminal event."</em> The loop can therefore always
+      assume it gets an ending.
+    </p>
+  </section>
+
+  <!-- ============ TOOL CALLING ============ -->
+  <section class="paper">
+    <h2>How tool calling actually works</h2>
+    <p class="lede">
+      A tool is a name, a description, a JSON Schema, and an async function. The round trip has
+      four phases, and each one lives in a different package.
+    </p>
+
+    <h3>What a tool <em>is</em></h3>
+<pre><code><span class="c-com"># src/tau_agent/tools.py — frozen dataclass, abridged</span>
+<span class="c-key">@dataclass</span>(frozen=<span class="c-key">True</span>, slots=<span class="c-key">True</span>)
+<span class="c-key">class</span> <span class="c-fn">AgentTool</span>:
+    name: str                        <span class="c-com"># "read"</span>
+    label: str                       <span class="c-com"># display name</span>
+    description: str                 <span class="c-com"># sent to the model</span>
+    parameters: Mapping[str, JSONValue]   <span class="c-com"># JSON Schema</span>
+    execute_fn: ToolExecutor         <span class="c-com"># the async callable</span>
+    execution_mode: ToolExecutionMode = <span class="c-str">"parallel"</span>
+    render_call: ToolCallRenderer | <span class="c-key">None</span> = <span class="c-key">None</span>    <span class="c-com"># TUI hooks…</span>
+    render_result: ToolResultRenderer | <span class="c-key">None</span> = <span class="c-key">None</span>  <span class="c-com"># …stay optional</span></code></pre>
+    <p>
+      Tau ships exactly four: <code>read</code>, <code>write</code>, <code>edit</code>,
+      <code>bash</code>, built in that order by <code>create_coding_tools()</code>
+      (<code>src/tau_coding/tools.py:164</code>). They share per-path write locks so two concurrent
+      edits to one file cannot interleave.
+    </p>
+
+    <div class="seq">
+
+      <div class="seq-row">
+        <div class="seq-lane" style="--lc:var(--red)"><b>tau_ai</b><span>anthropic.py:624</span></div>
+        <div class="seq-body" style="--lc:var(--red)">
+          <div class="seq-act">1 · Advertise the tools</div>
+          <div class="seq-detail">
+            <code>_anthropic_tool()</code> flattens each <code>AgentTool</code> into the three
+            fields the wire wants — <code>name</code>, <code>description</code>,
+            <code>input_schema</code>. Nothing else crosses; <code>execute_fn</code> and the
+            renderers stay local. The last tool optionally carries a
+            <code>cache_control</code> breakpoint so the schema block can be cached.
+          </div>
+        </div>
+      </div>
+
+      <div class="seq-row">
+        <div class="seq-lane" style="--lc:var(--red)"><b>tau_ai</b><span>anthropic.py:235–276</span></div>
+        <div class="seq-body" style="--lc:var(--red)">
+          <div class="seq-act">2 · Reassemble the call from fragments</div>
+          <div class="seq-detail">
+            This is the part people underestimate. The model does <strong>not</strong> send a tool
+            call as one JSON object — it dribbles the arguments out as string fragments:
+            <ul>
+              <li><code>content_block_start</code> with <code>type: "tool_use"</code> gives the call's <code>id</code> and <code>name</code>.</li>
+              <li><code>input_json_delta</code> events each carry a <code>partial_json</code> string chunk.</li>
+            </ul>
+            An <code>_AnthropicToolBuilder</code> per block index accumulates those chunks into a
+            list, and only at stream end does <code>builder.build()</code> concatenate and parse
+            them into real arguments.
+          </div>
+          <div class="seq-src">tool_builders: dict[int, _AnthropicToolBuilder] — keyed by content block index</div>
+        </div>
+      </div>
+
+      <div class="seq-row">
+        <div class="seq-lane" style="--lc:var(--accent)"><b>tau_ai</b><span>stream.py:156–168</span></div>
+        <div class="seq-body" style="--lc:var(--accent)">
+          <div class="seq-act">3 · Publish it as a canonical event</div>
+          <div class="seq-detail">
+            The completed call becomes <code>ToolCallStartEvent</code> immediately followed by
+            <code>ToolCallEndEvent</code>. Because the JSON was buffered, both fire together.
+          </div>
+          <div class="seq-src">Contract note: ToolCallDeltaEvent is defined and exported — but no provider emits it. Incremental tool-call streaming is designed for, not yet used.</div>
+        </div>
+      </div>
+
+      <div class="seq-row">
+        <div class="seq-lane" style="--lc:var(--green)"><b>tau_agent</b><span>loop.py:225–282</span></div>
+        <div class="seq-body" style="--lc:var(--green)">
+          <div class="seq-act">4 · Execute it</div>
+          <div class="seq-detail">
+            <code>_execute_tool_call()</code> runs a fixed gauntlet, emitting
+            <code>ToolExecutionStartEvent</code> first so the UI can show a spinner before any
+            work begins:
+            <ol>
+              <li><code>before_tool_call</code> hook — this is where permission prompts live; it can block the call.</li>
+              <li>Cancellation check — an aborted signal yields <em>"Operation aborted"</em>.</li>
+              <li>Name lookup in <code>tool_by_name</code> — a miss yields <em>"Tool ... not found"</em>.</li>
+              <li>Run it, streaming any <code>on_update</code> partials as <code>ToolExecutionUpdateEvent</code>.</li>
+              <li><code>after_tool_call</code> hook — can rewrite the result or its error flag.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="seq-row">
+        <div class="seq-lane" style="--lc:var(--green)"><b>tau_agent</b><span>loop.py:273–282</span></div>
+        <div class="seq-body" style="--lc:var(--green)">
+          <div class="seq-act">5 · Feed it back</div>
+          <div class="seq-detail">
+            The result becomes a <code>ToolResultMessage</code> carrying the same
+            <code>tool_call_id</code>, appended straight into <code>messages</code>. The next pass
+            of the loop sends it — and the model continues as if it had known the answer all along.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Tools never crash the agent</h3>
+    <p>
+      <code>_run_tool()</code> (<code>loop.py:285</code>) wraps execution in a bare
+      <code>except Exception</code> — flagged in-source as deliberate:
+      <em>"tools are an isolation boundary."</em> A raising tool becomes an error <em>result</em>
+      the model can read and react to, not a traceback. <code>asyncio.CancelledError</code> is
+      deliberately re-raised first, so Ctrl-C still propagates.
+    </p>
+    <p>
+      There is a matching guarantee on interruption. If you abort mid-tool, every unanswered
+      <code>tool_call_id</code> gets a synthetic result reading <em>"Tool call interrupted by
+      user"</em> (<code>harness.py:224–244</code>) — because an assistant message with a dangling
+      tool call is a payload most providers reject outright.
+    </p>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section class="paper">
+    <h2>The two event vocabularies</h2>
+    <p class="lede">
+      Tau has two, at different altitudes. Confusing them is the most common way to misread the
+      codebase.
+    </p>
+
+    <div class="cols2">
+      <div class="mini">
+        <h5>Provider altitude</h5>
+        <div class="big">12</div>
+        <p><code>AssistantMessageEvent</code> — token-level. What a <em>provider adapter</em> emits.</p>
+      </div>
+      <div class="mini">
+        <h5>Agent altitude</h5>
+        <div class="big">10</div>
+        <p><code>AgentEvent</code> — conversation-level. What a <em>frontend</em> consumes.</p>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>AgentEvent</th><th>Fires when</th></tr></thead>
+      <tbody>
+        <tr><td><code>AgentStartEvent</code></td><td>The run begins. Once.</td></tr>
+        <tr><td><code>TurnStartEvent</code></td><td>Each model request begins.</td></tr>
+        <tr><td><code>MessageStartEvent</code></td><td>Any message enters the conversation.</td></tr>
+        <tr><td><code>MessageUpdateEvent</code></td><td>A streaming chunk arrives — carries the provider event inside it.</td></tr>
+        <tr><td><code>MessageEndEvent</code></td><td>A message is final.</td></tr>
+        <tr><td><code>ToolExecutionStartEvent</code></td><td>Before a tool runs — with call id, name, args.</td></tr>
+        <tr><td><code>ToolExecutionUpdateEvent</code></td><td>A long-running tool reports progress.</td></tr>
+        <tr><td><code>ToolExecutionEndEvent</code></td><td>A tool finished — with result and <code>is_error</code>.</td></tr>
+        <tr><td><code>TurnEndEvent</code></td><td>A turn closes — with the assistant message and all tool results.</td></tr>
+        <tr><td><code>AgentEndEvent</code></td><td>The run is over. Carries every new message.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>
+      Both unions are Pydantic discriminated unions keyed on <code>type</code>, so every event is
+      exhaustively matchable and serializes cleanly to JSONL — which is exactly how sessions are
+      persisted and replayed.
+    </p>
+
+    <h3>Where the application plugs in</h3>
+    <p>
+      <code>CodingSession</code> (<code>src/tau_coding/session.py:241</code>) constructs an
+      <code>AgentHarness</code> with a provider, the four tools, and the system prompt. The harness
+      (<code>harness.py:169</code>) is a thin wrapper: it calls <code>run_agent_loop()</code>, then
+      broadcasts each event to registered listeners before re-yielding it.
+    </p>
+<pre><code><span class="c-com"># src/tau_agent/harness.py:169–184</span>
+<span class="c-key">async for</span> event <span class="c-key">in</span> run_agent_loop(
+    provider=self._config.provider,
+    model=self._config.model,
+    system=self._config.system,
+    messages=self._messages,
+    tools=self._config.tools,
+    signal=signal,
+    get_steering_messages=self._drain_steering_messages,
+    get_follow_up_messages=self._drain_follow_up_messages,
+    before_tool_call=self._config.before_tool_call,   <span class="c-com"># ← permissions</span>
+    after_tool_call=self._config.after_tool_call,
+):
+    <span class="c-key">await</span> self._notify(event)   <span class="c-com"># listeners: TUI, logging, sessions</span>
+    <span class="c-key">yield</span> event</code></pre>
+    <p>
+      That is the whole seam. The TUI is just a listener. So is session persistence. Neither is
+      privileged, which is precisely why you can write a third frontend without touching the loop.
+    </p>
+  </section>
+
+  <!-- ============ READ NEXT ============ -->
+  <section class="paper">
+    <h2>Reading order</h2>
+    <p class="lede">To understand the loop from source, read these seven files in this order.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th class="num">#</th><th>File</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><code>src/tau_agent/messages.py</code></td><td>The nouns. Nothing else makes sense first.</td></tr>
+        <tr><td class="num">2</td><td><code>src/tau_agent/tools.py</code></td><td>What a tool is — 118 lines.</td></tr>
+        <tr><td class="num">3</td><td><code>src/tau_agent/provider.py</code></td><td>The provider contract — 32 lines, two Protocols.</td></tr>
+        <tr><td class="num">4</td><td><code>src/tau_agent/loop.py</code></td><td>The loop itself. The centre of the whole project.</td></tr>
+        <tr><td class="num">5</td><td><code>src/tau_ai/stream.py</code></td><td>How messy vendor streams become clean events.</td></tr>
+        <tr><td class="num">6</td><td><code>src/tau_ai/anthropic.py</code></td><td>One real adapter end to end, SSE included.</td></tr>
+        <tr><td class="num">7</td><td><code>src/tau_coding/session.py</code></td><td>How an app assembles the pieces.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p class="page-foot">
+      Compiled by reading <code>src/</code> at commit <code>720a730</code> (Tau 0.3.5). Every line
+      reference was verified against the source, not taken from existing documentation. Design
+      tokens, type and layout follow Tau's own site stylesheet
+      (<code>website/assets/css/main.css</code>).
+    </p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

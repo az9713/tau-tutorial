@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcuts — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Reference &nbsp;/&nbsp; page 14 of 20</p>
+    <h1>Keyboard shortcuts</h1>
+    <p class="standfirst">Bindings are configuration, not hardcoded constants — which is why they are overridable.</p>
+    <a class="pagelink" href="https://twotimespi.dev/reference/keybindings/">https://twotimespi.dev/reference/keybindings/ &#8599;</a>
+  </header>
+
+  <div class="secnote pagenote"><b>Worth knowing</b>Two layers: Textual's <code>BINDINGS</code> class variables, and Tau's <code>TuiKeybindings</code> config that populates them. The docs describe the second.</div>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Prompting</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/keybindings/#prompting">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TuiKeybindings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py">tau_coding/tui/config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py#L50">50</a></td><td>The real binding set. Start here, not app.py.</td></tr>
+        <tr><td class="sym"><code>PromptInput</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py">tau_coding/tui/app.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py#L476">476</a></td><td>Where prompt keys are handled.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Navigation &amp; pickers</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/keybindings/#navigation--pickers">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>BINDINGS</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py">tau_coding/tui/app.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py#L798">798</a>, :<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py#L873">873</a></td><td>Textual's per-widget binding blocks.</td></tr>
+        <tr><td class="sym"><code>CompletionActionTarget</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py">tau_coding/tui/app.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py#L433">433</a></td><td>Picker navigation targets.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Models &amp; thinking</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/keybindings/#models--thinking">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>next_thinking_level()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/thinking.py">tau_coding/thinking.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/thinking.py#L77">77</a></td><td>The cycle behind the thinking hotkey.</td></tr>
+        <tr><td class="sym"><code>ModelChoice</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L135">135</a></td><td>What the model picker selects.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Output &amp; session</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/keybindings/#output--session">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_hotkeys_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L465">465</a></td><td>Renders the shortcut list shown by <code>/hotkeys</code>.</td></tr>
+        <tr><td class="sym"><code>TuiSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py">tau_coding/tui/config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/config.py#L87">87</a></td><td>Where overrides are stored.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="slash-commands.html"><span class="dir">&larr; Previous</span>Slash commands</a>
+    <a class="next" href="configuration.html"><span class="dir">Next &rarr;</span>Configuration &amp; files</a>
+  </nav>
+
+  <p class="foot">4 sections &middot; 8 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

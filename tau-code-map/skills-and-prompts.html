@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills &amp; prompt templates — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 6 of 20</p>
+    <h1>Skills &amp; prompt templates</h1>
+    <p class="standfirst">Skills are reference knowledge read on demand. Prompt templates are saved prompts you invoke by name. Adjacent code, different mechanisms.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/skills-and-prompts/">https://twotimespi.dev/guides/skills-and-prompts/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Where the files go</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/skills-and-prompts/#where-the-files-go">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TauResourcePaths</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py">tau_coding/resources.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py#L38">38</a></td><td>Roots for user and project resources.</td></tr>
+        <tr><td class="sym"><code>resource_paths_with_cwd()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py">tau_coding/resources.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py#L128">128</a></td><td>Adds project-local dirs for a cwd.</td></tr>
+        <tr><td class="sym"><code>_dedupe_paths()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py">tau_coding/resources.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/resources.py#L116">116</a></td><td>Same dir reached two ways is loaded once.</td></tr>
+        <tr><td class="sym"><code>user_agents_skills_dir()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L53">53</a></td><td>The <code>~/.agents</code> interop directory.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Skills</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/skills-and-prompts/#skills">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>Skill</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L20">20</a></td><td>Name, description, path — only these reach the prompt.</td></tr>
+        <tr><td class="sym"><code>load_skills()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L39">39</a></td><td>Discovery across all roots, in precedence order.</td></tr>
+        <tr><td class="sym"><code>load_skills_with_diagnostics()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L56">56</a></td><td>Reports why a skill was skipped.</td></tr>
+        <tr><td class="sym"><code>build_skill_index()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L143">143</a></td><td>The index the model sees.</td></tr>
+        <tr><td class="sym"><code>expand_skill_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L88">88</a></td><td><code>/skill:name</code> to a real prompt.</td></tr>
+        <tr><td class="sym"><code>parse_skill_invocation()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py">tau_coding/skills.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/skills.py#L126">126</a></td><td>Parses the invocation form.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Prompt templates</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/skills-and-prompts/#prompt-templates">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>PromptTemplate</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py">tau_coding/prompt_templates.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py#L24">24</a></td><td>A saved prompt.</td></tr>
+        <tr><td class="sym"><code>load_prompt_templates()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py">tau_coding/prompt_templates.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py#L33">33</a></td><td>Discovery.</td></tr>
+        <tr><td class="sym"><code>render_prompt_template()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py">tau_coding/prompt_templates.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py#L70">70</a></td><td>Substitutes <code>{{ variable }}</code>.</td></tr>
+        <tr><td class="sym"><code>_template_references_arguments()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py">tau_coding/prompt_templates.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py#L127">127</a></td><td>Detects whether args are expected.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Skill vs. prompt template — which?</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/skills-and-prompts/#skill-vs-prompt-template--which">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>format_skills_for_prompt()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py">tau_coding/system_prompt.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py#L172">172</a></td><td>Skills go into the system prompt as an index.</td></tr>
+        <tr><td class="sym"><code>expand_prompt_template_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py">tau_coding/prompt_templates.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/prompt_templates.py#L95">95</a></td><td>Templates expand at invocation instead.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>The distinction is mechanical: a skill is background knowledge indexed up front; a template is text expanded on demand.</div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="providers-and-models.html"><span class="dir">&larr; Previous</span>Providers &amp; models</a>
+    <a class="next" href="project-instructions.html"><span class="dir">Next &rarr;</span>Project instructions</a>
+  </nav>
+
+  <p class="foot">4 sections &middot; 16 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

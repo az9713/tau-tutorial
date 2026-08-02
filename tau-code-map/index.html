@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tau docs to code — all sections</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><span class="glyph-tau">&tau;</span> &nbsp; docs &rarr; code</p>
+    <h1>Every section of the Tau docs, mapped to the code that implements it</h1>
+    <p class="standfirst">
+      20 pages, 125 sections, 366 symbols. The unit is the <em>section</em> &mdash;
+      &ldquo;Listing sessions&rdquo;, &ldquo;Resuming&rdquo;, &ldquo;Branching from history&rdquo; each get their own
+      block. Walking &ldquo;Next&rdquo; here walks the same chain as
+      <a href="https://twotimespi.dev/quickstart/">https://twotimespi.dev/quickstart/</a>.
+    </p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><h2>The chain</h2></div>
+    <ul class="chain">
+      <li><span class="n">01</span><a href="quickstart.html">Quickstart</a><span class="grp">Use Tau</span><span class="cnt">7 sec / 17 sym</span></li>
+      <li><span class="n">02</span><a href="concepts.html">Core concepts</a><span class="grp">Use Tau</span><span class="cnt">9 sec / 22 sym</span></li>
+      <li><span class="n">03</span><a href="tui.html">The interactive session</a><span class="grp">Guides</span><span class="cnt">11 sec / 27 sym</span></li>
+      <li><span class="n">04</span><a href="sessions.html">Sessions</a><span class="grp">Guides</span><span class="cnt">6 sec / 22 sym</span></li>
+      <li><span class="n">05</span><a href="providers-and-models.html">Providers &amp; models</a><span class="grp">Guides</span><span class="cnt">11 sec / 30 sym</span></li>
+      <li><span class="n">06</span><a href="skills-and-prompts.html">Skills &amp; prompt templates</a><span class="grp">Guides</span><span class="cnt">4 sec / 16 sym</span></li>
+      <li><span class="n">07</span><a href="project-instructions.html">Project instructions</a><span class="grp">Guides</span><span class="cnt">3 sec / 10 sym</span></li>
+      <li><span class="n">08</span><a href="context.html">Managing context</a><span class="grp">Guides</span><span class="cnt">4 sec / 15 sym</span></li>
+      <li><span class="n">09</span><a href="print-mode.html">Print mode &amp; scripting</a><span class="grp">Guides</span><span class="cnt">5 sec / 10 sym</span></li>
+      <li><span class="n">10</span><a href="extensions.html">Extensions</a><span class="grp">Guides</span><span class="cnt">13 sec / 29 sym</span></li>
+      <li><span class="n">11</span><a href="themes.html">Themes</a><span class="grp">Guides</span><span class="cnt">2 sec / 9 sym</span></li>
+      <li><span class="n">12</span><a href="cli.html">CLI</a><span class="grp">Reference</span><span class="cnt">3 sec / 10 sym</span></li>
+      <li><span class="n">13</span><a href="slash-commands.html">Slash commands</a><span class="grp">Reference</span><span class="cnt">5 sec / 24 sym</span></li>
+      <li><span class="n">14</span><a href="keybindings.html">Keyboard shortcuts</a><span class="grp">Reference</span><span class="cnt">4 sec / 8 sym</span></li>
+      <li><span class="n">15</span><a href="configuration.html">Configuration &amp; files</a><span class="grp">Reference</span><span class="cnt">11 sec / 34 sym</span></li>
+      <li><span class="n">16</span><a href="tools.html">Built-in tools</a><span class="grp">Reference</span><span class="cnt">5 sec / 15 sym</span></li>
+      <li><span class="n">17</span><a href="architecture.html">Architecture overview</a><span class="grp">How Tau works</span><span class="cnt">6 sec / 17 sym</span></li>
+      <li><span class="n">18</span><a href="agent-loop.html">The agent loop &amp; events</a><span class="grp">How Tau works</span><span class="cnt">3 sec / 15 sym</span></li>
+      <li><span class="n">19</span><a href="design-principles.html">Design principles</a><span class="grp">How Tau works</span><span class="cnt">7 sec / 17 sym</span></li>
+      <li><span class="n">20</span><a href="custom-frontend.html">Build your own frontend</a><span class="grp">How Tau works</span><span class="cnt">6 sec / 19 sym</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>How to read this</h2></div>
+    <p style="margin:0 0 14px">
+      Every section heading links out to its anchor on the live docs site, so you can read the prose
+      and the code side by side. Section order and page order both come from the site itself
+      (<code>website/data/sidebar.yaml</code> and the headings in each source file), not from a guess.
+    </p>
+    <div class="secnote"><b>Every location is a link</b>
+      Click a filename to open it on GitHub, or a line number to jump straight to that line.
+      Links pin to <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">720a730</a> (Tau 0.3.5) rather than
+      <code>main</code>, so a later commit cannot silently shift the lines out from under them.
+    </div>
+    <div class="secnote"><b>On line numbers</b>
+      Symbols are the anchor; line numbers are a convenience, correct at <code>720a730</code>.
+      A symbol survives a refactor that moves every line in the file &mdash; if a line looks wrong,
+      grep the symbol. Locations carry a <code>:line</code> only where that line was checked against
+      source; otherwise the file or directory is cited alone.
+    </div>
+    <div class="secnote"><b>Sections with no code</b>
+      A few sections are navigation or describe deliberate gaps &mdash; &ldquo;Where to go next&rdquo;,
+      &ldquo;Not yet supported&rdquo;. Those say so rather than inventing a mapping.
+    </div>
+  </section>
+
+  <p class="foot">
+    Generated by <code>tau-code-map/_generate.py</code>. Styling reuses Tau's own tokens from
+    <code>website/assets/css/main.css</code>.
+  </p>
+
+</div>
+</body>
+</html>

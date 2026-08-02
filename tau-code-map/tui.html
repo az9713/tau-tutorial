@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The interactive session — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 3 of 20</p>
+    <h1>The interactive session</h1>
+    <p class="standfirst">The Textual interface. It only ever <em>consumes</em> events — it never reaches into the loop.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/tui/">https://twotimespi.dev/guides/tui/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Sending a prompt</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#sending-a-prompt">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>PromptInput</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py">tau_coding/tui/app.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/app.py#L476">476</a></td><td>The input widget, incl. multiline and submit.</td></tr>
+        <tr><td class="sym"><code>harness.prompt()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L152">152</a></td><td>Turns the text into a run.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Cancelling and steering a run</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#cancelling-and-steering-a-run">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>harness.steer()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L120">120</a></td><td>Injects a message between turns, mid-run.</td></tr>
+        <tr><td class="sym"><code>harness.follow_up()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L127">127</a></td><td>Queues for after the run settles.</td></tr>
+        <tr><td class="sym"><code>_drain_steering_messages()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L204">204</a></td><td>What the loop calls each turn.</td></tr>
+        <tr><td class="sym"><code>append_interrupted_tool_results()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L219">219</a></td><td>Closes dangling tool calls after an abort.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>The command palette and slash commands</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#the-command-palette-and-slash-commands">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CommandRegistry</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L152">152</a></td><td>Resolves a typed line to a command.</td></tr>
+        <tr><td class="sym"><code>tui/autocomplete.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/autocomplete.py">tau_coding/tui/autocomplete.py</a></td><td>Completion UI.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Running shell commands directly</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#running-shell-commands-directly">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TerminalCommandRequest</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L172">172</a></td><td>A <code>!</code> shell request.</td></tr>
+        <tr><td class="sym"><code>TerminalCommandResult</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L143">143</a></td><td>Its result.</td></tr>
+        <tr><td class="sym"><code>ShellSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L18">18</a></td><td>Aliases and the command prefix.</td></tr>
+        <tr><td class="sym"><code>load_shell_settings()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L35">35</a></td><td>Reads them from disk.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Referencing files with @</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#referencing-files-with">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tui/autocomplete.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/autocomplete.py">tau_coding/tui/autocomplete.py</a></td><td>Path completion behind <code>@</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Dropping files into the prompt</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#dropping-files-into-the-prompt">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tui/file_drop.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/file_drop.py">tau_coding/tui/file_drop.py</a></td><td>Terminal drag-and-drop parsing.</td></tr>
+        <tr><td class="sym"><code>ProcessedImage</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/image_processing.py">tau_coding/image_processing.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/image_processing.py#L22">22</a></td><td>A dropped image prepared for the model.</td></tr>
+        <tr><td class="sym"><code>unsupported_image_reason()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/image_processing.py">tau_coding/image_processing.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/image_processing.py#L56">56</a></td><td>Why an image was rejected.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Tool output</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#tool-output">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ToolExecutionStartEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py">tau_agent/events.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py#L52">52</a></td><td>Fires before the tool runs, so a spinner can show.</td></tr>
+        <tr><td class="sym"><code>ToolExecutionEndEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py">tau_agent/events.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py#L67">67</a></td><td>Result plus <code>is_error</code>.</td></tr>
+        <tr><td class="sym"><code>render_result</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/tools.py">tau_agent/tools.py</a></td><td>Optional per-tool result renderer.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">08</span>Long sessions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#long-sessions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>estimate_context_usage()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py">tau_coding/context_window.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py#L173">173</a></td><td>Drives the usage indicator.</td></tr>
+        <tr><td class="sym"><code>auto_compaction_threshold_for_context_window()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py">tau_coding/context_window.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context_window.py#L166">166</a></td><td>When compaction kicks in.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">09</span>Picking models and themes</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#picking-models-and-themes">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ModelChoice</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L135">135</a></td><td>A selected provider/model pair.</td></tr>
+        <tr><td class="sym"><code>_model_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L615">615</a></td><td>Backs <code>/model</code>.</td></tr>
+        <tr><td class="sym"><code>_theme_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L698">698</a></td><td>Backs <code>/theme</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">10</span>The sidebar</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#the-sidebar">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tui/state.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/state.py">tau_coding/tui/state.py</a></td><td>View state, kept separate from session state.</td></tr>
+        <tr><td class="sym"><code>SessionStats</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_stats.py">tau_coding/session_stats.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_stats.py#L17">17</a></td><td>The numbers shown.</td></tr>
+        <tr><td class="sym"><code>calculate_session_stats()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_stats.py">tau_coding/session_stats.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_stats.py#L42">42</a></td><td>Computes them.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">11</span>Next</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/tui/#next">docs &#8599;</a>
+      </div>
+      <p class="nomap">No direct implementation. Navigation only.</p>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="concepts.html"><span class="dir">&larr; Previous</span>Core concepts</a>
+    <a class="next" href="sessions.html"><span class="dir">Next &rarr;</span>Sessions</a>
+  </nav>
+
+  <p class="foot">11 sections &middot; 27 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

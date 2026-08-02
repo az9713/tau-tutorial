@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project instructions — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 7 of 20</p>
+    <h1>Project instructions</h1>
+    <p class="standfirst">AGENTS.md and friends — per-repository standing instructions, found by walking upward.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/project-instructions/">https://twotimespi.dev/guides/project-instructions/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>What to put in it</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/project-instructions/#what-to-put-in-it">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ProjectContextFile</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py">tau_coding/system_prompt.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py#L17">17</a></td><td>One discovered instruction file.</td></tr>
+        <tr><td class="sym"><code>format_project_context()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py">tau_coding/system_prompt.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/system_prompt.py#L152">152</a></td><td>How its contents reach the prompt.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Where Tau looks</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/project-instructions/#where-tau-looks">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>discover_project_context()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py">tau_coding/context.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py#L13">13</a></td><td>The entry point.</td></tr>
+        <tr><td class="sym"><code>_context_file_candidates()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py">tau_coding/context.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py#L44">44</a></td><td>Which filenames count.</td></tr>
+        <tr><td class="sym"><code>_find_project_root()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py">tau_coding/context.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py#L65">65</a></td><td>Walks upward to the repo root.</td></tr>
+        <tr><td class="sym"><code>_ancestor_agents_files()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py">tau_coding/context.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py#L72">72</a></td><td>Collects from every ancestor, not just the root.</td></tr>
+        <tr><td class="sym"><code>_dedupe_resolved_paths()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py">tau_coding/context.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/context.py#L86">86</a></td><td>One file, one inclusion.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Reloading after edits</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/project-instructions/#reloading-after-edits">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_reload_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L504">504</a></td><td>Backs <code>/reload</code>.</td></tr>
+        <tr><td class="sym"><code>CodingReloadSummary</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py">tau_coding/reload.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py#L23">23</a></td><td>What changed on reload.</td></tr>
+        <tr><td class="sym"><code>ReloadCategorySummary</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py">tau_coding/reload.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py#L9">9</a></td><td>Per-category counts.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="skills-and-prompts.html"><span class="dir">&larr; Previous</span>Skills &amp; prompt templates</a>
+    <a class="next" href="context.html"><span class="dir">Next &rarr;</span>Managing context</a>
+  </nav>
+
+  <p class="foot">3 sections &middot; 10 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

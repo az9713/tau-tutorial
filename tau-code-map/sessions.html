@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 4 of 20</p>
+    <h1>Sessions</h1>
+    <p class="standfirst">Conversations persisted as JSONL — resumable, branchable, exportable. Storage primitives live in <code>tau_agent</code>; management lives in <code>tau_coding</code>.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/sessions/">https://twotimespi.dev/guides/sessions/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Listing sessions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#listing-sessions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>SessionManager</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L98">98</a></td><td>Enumerates saved sessions.</td></tr>
+        <tr><td class="sym"><code>CodingSessionRecord</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L58">58</a></td><td>One row of that listing.</td></tr>
+        <tr><td class="sym"><code>_deduplicate_records()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L327">327</a></td><td>Collapses duplicates before display.</td></tr>
+        <tr><td class="sym"><code>_status_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L422">422</a></td><td>Backs <code>/session</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Resuming</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#resuming">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_resume_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L540">540</a></td><td>Backs <code>/resume</code>.</td></tr>
+        <tr><td class="sym"><code>validate_session_id()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L26">26</a></td><td>Rejects ids unsafe as path components.</td></tr>
+        <tr><td class="sym"><code>entries_from_json_lines()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py">tau_agent/session/jsonl.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py#L35">35</a></td><td>Rebuilds history from the file.</td></tr>
+        <tr><td class="sym"><code>_migrate_session_entry()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py">tau_agent/session/jsonl.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py#L45">45</a></td><td>Upgrades entries written by older versions.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Branching from history (/tree)</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#branching-from-history-tree">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_tree_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L555">555</a></td><td>Backs <code>/tree</code>.</td></tr>
+        <tr><td class="sym"><code>SessionTreeChoice</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L154">154</a></td><td>A chosen branch point.</td></tr>
+        <tr><td class="sym"><code>SessionTreeBranchResult</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L164">164</a></td><td>The resulting new branch.</td></tr>
+        <tr><td class="sym"><code>entries_by_id()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/tree.py">tau_agent/session/tree.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/tree.py#L12">12</a></td><td>Indexes entries so a parent can be found.</td></tr>
+        <tr><td class="sym"><code>branch_summary.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/branch_summary.py">tau_coding/branch_summary.py</a></td><td>Summarizes the branch you forked from.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Renaming</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#renaming">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_name_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L561">561</a></td><td>Backs <code>/name</code>.</td></tr>
+        <tr><td class="sym"><code>CodingSessionRecord</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L58">58</a></td><td>Holds the stored title.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Exporting</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#exporting">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_export_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L409">409</a></td><td>Backs <code>/export</code>.</td></tr>
+        <tr><td class="sym"><code>export_session_html()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py">tau_coding/session_export.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py#L78">78</a></td><td>Renders a readable HTML transcript.</td></tr>
+        <tr><td class="sym"><code>export_session_jsonl()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py">tau_coding/session_export.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py#L65">65</a></td><td>Raw export.</td></tr>
+        <tr><td class="sym"><code>export_session_artifact()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py">tau_coding/session_export.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py#L94">94</a></td><td>Picks format from the path suffix.</td></tr>
+        <tr><td class="sym"><code>normalize_export_format()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py">tau_coding/session_export.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py#L109">109</a></td><td>html vs jsonl resolution.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Where sessions live</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/sessions/#where-sessions-live">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TauPaths</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L12">12</a></td><td>The single authority for every Tau path.</td></tr>
+        <tr><td class="sym"><code>_slugify_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py">tau_coding/paths.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/paths.py#L104">104</a></td><td>Turns a project path into a directory name.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="tui.html"><span class="dir">&larr; Previous</span>The interactive session</a>
+    <a class="next" href="providers-and-models.html"><span class="dir">Next &rarr;</span>Providers &amp; models</a>
+  </nav>
+
+  <p class="foot">6 sections &middot; 22 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

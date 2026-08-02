@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Providers &amp; models — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 5 of 20</p>
+    <h1>Providers &amp; models</h1>
+    <p class="standfirst">Which model, over which transport, with which credentials. The widest topic in the docs.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/providers-and-models/">https://twotimespi.dev/guides/providers-and-models/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>The fastest setup: /login</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#the-fastest-setup-login">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_login_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L717">717</a></td><td>Backs <code>/login</code>.</td></tr>
+        <tr><td class="sym"><code>oauth_registry.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_registry.py">tau_coding/oauth_registry.py</a></td><td>Chooses the flow for a provider.</td></tr>
+        <tr><td class="sym"><code>oauth.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth.py">tau_coding/oauth.py</a></td><td>Shared OAuth machinery.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>OAuth subscriptions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#oauth-subscriptions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>oauth_anthropic.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_anthropic.py">tau_coding/oauth_anthropic.py</a></td><td>Claude subscription login.</td></tr>
+        <tr><td class="sym"><code>oauth_github_copilot.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_github_copilot.py">tau_coding/oauth_github_copilot.py</a></td><td>Copilot login.</td></tr>
+        <tr><td class="sym"><code>oauth_device.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_device.py">tau_coding/oauth_device.py</a></td><td>Device-code flow.</td></tr>
+        <tr><td class="sym"><code>OAuthRuntimeCredentialResolver</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L287">287</a></td><td>Refreshes the token at request time.</td></tr>
+        <tr><td class="sym"><code>_refresh_lock()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L253">253</a></td><td>Serializes concurrent refreshes.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>OpenCode Go and Zen</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#opencode-go-and-zen">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>data/catalog.toml</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/catalog.toml">tau_coding/data/catalog.toml</a></td><td>These are catalog entries, not special-cased code.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Hugging Face Inference Providers</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#hugging-face-inference-providers">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>data/catalog.toml</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/catalog.toml">tau_coding/data/catalog.toml</a></td><td>Catalog entry using the openai-compatible kind.</td></tr>
+        <tr><td class="sym"><code>tau_ai/openai_compatible.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/openai_compatible.py">tau_ai/openai_compatible.py</a></td><td>The transport it rides on.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Moonshot AI API vs. Kimi Code</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#moonshot-ai-api-vs-kimi-code">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>data/catalog.toml</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/catalog.toml">tau_coding/data/catalog.toml</a></td><td>Two catalog entries differing in base_url and auth.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Managing saved credentials</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#managing-saved-credentials">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>credentials.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/credentials.py">tau_coding/credentials.py</a></td><td>Read/write of stored keys.</td></tr>
+        <tr><td class="sym"><code>CredentialReader</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L59">59</a></td><td>The interface config code depends on.</td></tr>
+        <tr><td class="sym"><code>_logout_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L750">750</a></td><td>Backs <code>/logout</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Choosing and switching models</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#choosing-and-switching-models">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_model_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L615">615</a></td><td>Backs <code>/model</code>.</td></tr>
+        <tr><td class="sym"><code>_scoped_models_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L636">636</a></td><td>Backs <code>/scoped-models</code>.</td></tr>
+        <tr><td class="sym"><code>ScopedModelConfig</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L331">331</a></td><td>Different models for different jobs.</td></tr>
+        <tr><td class="sym"><code>ProviderSelection</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L372">372</a></td><td>The resolved choice.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">08</span>Claude Opus 5</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#claude-opus-5">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>data/catalog.toml</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/catalog.toml">tau_coding/data/catalog.toml</a></td><td>Model metadata: context window, pricing, thinking levels.</td></tr>
+        <tr><td class="sym"><code>ModelCatalogMetadata</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_catalog.py">tau_coding/provider_catalog.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_catalog.py#L40">40</a></td><td>The parsed form.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">09</span>Adding a custom / local provider</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#adding-a-custom--local-provider">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>user_catalog_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L128">128</a></td><td><code>~/.tau/catalog.toml</code> — user level only, by design.</td></tr>
+        <tr><td class="sym"><code>effective_catalog()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L133">133</a></td><td>Overlays user entries onto built-ins.</td></tr>
+        <tr><td class="sym"><code>_parse_catalog_text()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L190">190</a></td><td>Rejects unknown keys; invalid catalogs fail loudly.</td></tr>
+        <tr><td class="sym"><code>OpenAICompatibleProviderConfig</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L111">111</a></td><td>The kind to start with for custom services.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">10</span>llama.cpp quickstart</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#llamacpp-quickstart">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>OpenAICompatibleProviderConfig</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L111">111</a></td><td>A local server is just another openai-compatible base_url.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">11</span>How credentials are resolved</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/providers-and-models/#how-credentials-are-resolved">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_model_provider()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L56">56</a></td><td>Assembles config plus credentials into a live provider.</td></tr>
+        <tr><td class="sym"><code>OpenAICodexCredentialResolver</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L195">195</a></td><td>Codex-specific resolution.</td></tr>
+        <tr><td class="sym"><code>_oauth_credential()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L278">278</a></td><td>Prefers a stored OAuth token when present.</td></tr>
+        <tr><td class="sym"><code>_required_oauth_provider()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L324">324</a></td><td>Errors when a provider demands OAuth.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="sessions.html"><span class="dir">&larr; Previous</span>Sessions</a>
+    <a class="next" href="skills-and-prompts.html"><span class="dir">Next &rarr;</span>Skills &amp; prompt templates</a>
+  </nav>
+
+  <p class="foot">11 sections &middot; 30 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

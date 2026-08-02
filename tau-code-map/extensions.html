@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extensions — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 10 of 20</p>
+    <h1>Extensions</h1>
+    <p class="standfirst">Python modules that register tools and commands, observe events, intercept tool calls, and customize rendering. The largest guide in the docs.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/extensions/">https://twotimespi.dev/guides/extensions/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Quick start</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#quick-start">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>setup(tau)</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a></td><td>The one function every extension defines.</td></tr>
+        <tr><td class="sym"><code>data/examples/extensions/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/examples/extensions/">tau_coding/data/examples/extensions/</a></td><td>Installed worked examples.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Where extensions live</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#where-extensions-live">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>extension_dirs()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L47">47</a></td><td>The search path.</td></tr>
+        <tr><td class="sym"><code>discover_extensions()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L66">66</a></td><td>Finds candidates without importing.</td></tr>
+        <tr><td class="sym"><code>DiscoveredExtension</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L22">22</a></td><td>A candidate.</td></tr>
+        <tr><td class="sym"><code>_manifest_entries()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L193">193</a></td><td>Directory extensions with a manifest.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>Project extensions run arbitrary Python and stay disabled unless you pass <code>--project-extensions</code>. That gate is deliberate.</div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>The extension API</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#the-extension-api">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>extensions/api.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a></td><td>The whole public surface, 989 lines.</td></tr>
+        <tr><td class="sym"><code>load_extensions()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L146">146</a></td><td>Imports and calls setup().</td></tr>
+        <tr><td class="sym"><code>ExtensionLoadResult</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py">tau_coding/extensions/loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/loader.py#L40">40</a></td><td>Successes and failures together — loading never hard-fails.</td></tr>
+        <tr><td class="sym"><code>ExtensionError</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L271">271</a></td><td>Raised for misuse of the API.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Tools</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#tools">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>AgentTool</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/tools.py">tau_agent/tools.py</a></td><td>Extension tools are ordinary AgentTools.</td></tr>
+        <tr><td class="sym"><code>ToolDefinition</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L96">96</a></td><td>App-level form; <code>.to_agent_tool()</code> at :114 converts.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Commands</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#commands">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>SlashCommand</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L141">141</a></td><td>Same type the built-ins use.</td></tr>
+        <tr><td class="sym"><code>CommandRegistry</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L152">152</a></td><td>Extensions register into this.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>UI dialogs</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#ui-dialogs">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>MainViewHandle</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L156">156</a></td><td>Controlled UI access — extensions never touch Textual directly.</td></tr>
+        <tr><td class="sym"><code>_DeadMainViewHandle</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L417">417</a></td><td>What you hold after the view is gone; calls no-op instead of crashing.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Component widgets</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#component-widgets">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ComponentBridge</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L192">192</a></td><td>Widget embedding across the adapter boundary.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">08</span>Events</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#events">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TurnStartEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L316">316</a></td><td>Extension-facing turn start.</td></tr>
+        <tr><td class="sym"><code>TurnEndEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L330">330</a></td><td>Extension-facing turn end.</td></tr>
+        <tr><td class="sym"><code>extensions/runtime.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/runtime.py">tau_coding/extensions/runtime.py</a></td><td>Dispatches lifecycle events and tool hooks.</td></tr>
+        <tr><td class="sym"><code>before_tool_call / after_tool_call</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L240">240</a>, :<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L264">264</a></td><td>Where the interception actually happens in the loop.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">09</span>Messages and persistence</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#messages-and-persistence">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CustomMessage</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/messages.py">tau_agent/messages.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/messages.py#L208">208</a></td><td>Extension-authored messages persist like any other.</td></tr>
+        <tr><td class="sym"><code>ExtensionGeneration</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L282">282</a></td><td>Tracks reload generations.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">10</span>Custom message rendering</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#custom-message-rendering">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CustomMessageView</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L63">63</a></td><td>How an extension renders its own message type.</td></tr>
+        <tr><td class="sym"><code>MessageRenderOptions</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L77">77</a></td><td>Render context, incl. expanded state.</td></tr>
+        <tr><td class="sym"><code>_default_theme()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L141">141</a></td><td>Fallback when none is supplied.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">11</span>Growing and maintaining an extension</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#growing-and-maintaining-an-extension">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_reload_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L504">504</a></td><td><code>/reload</code> re-imports extensions.</td></tr>
+        <tr><td class="sym"><code>CodingReloadSummary</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py">tau_coding/reload.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/reload.py#L23">23</a></td><td>What changed.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">12</span>Example extensions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#example-extensions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>data/examples/extensions/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/data/examples/extensions/">tau_coding/data/examples/extensions/</a></td><td>Shipped with the package.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">13</span>Not yet supported</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/extensions/#not-yet-supported">docs &#8599;</a>
+      </div>
+      <p class="nomap">No direct implementation. Describes deliberate gaps in the API. No implementation by definition.</p>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="print-mode.html"><span class="dir">&larr; Previous</span>Print mode &amp; scripting</a>
+    <a class="next" href="themes.html"><span class="dir">Next &rarr;</span>Themes</a>
+  </nav>
+
+  <p class="foot">13 sections &middot; 29 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

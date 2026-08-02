@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built-in tools — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Reference &nbsp;/&nbsp; page 16 of 20</p>
+    <h1>Built-in tools</h1>
+    <p class="standfirst">Four tools. This page is hand-maintained on purpose — see ADR 0002.</p>
+    <a class="pagelink" href="https://twotimespi.dev/reference/tools/">https://twotimespi.dev/reference/tools/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>read</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/tools/#read">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_read_tool_definition()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L188">188</a></td><td>Schema and behaviour.</td></tr>
+        <tr><td class="sym"><code>create_read_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L407">407</a></td><td>The AgentTool.</td></tr>
+        <tr><td class="sym"><code>ReadOperations</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L59">59</a></td><td>Injectable filesystem ops, so tests need no disk.</td></tr>
+        <tr><td class="sym"><code>TruncationResult</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L69">69</a></td><td>Output limits and continuation hints.</td></tr>
+        <tr><td class="sym"><code>ImageSupportState</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L52">52</a></td><td>Whether the active model accepts images.</td></tr>
+        <tr><td class="sym"><code>_validate_local_read_path()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L140">140</a></td><td>Path guard.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>write</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/tools/#write">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_write_tool_definition()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L421">421</a></td><td>Schema.</td></tr>
+        <tr><td class="sym"><code>create_write_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L473">473</a></td><td>The AgentTool.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>edit</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/tools/#edit">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_edit_tool_definition()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L478">478</a></td><td>Schema, including match rules.</td></tr>
+        <tr><td class="sym"><code>create_edit_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L583">583</a></td><td>The AgentTool.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>write and edit share per-path locks, so two concurrent edits to one file cannot interleave.</div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>bash</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/tools/#bash">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_bash_tool_definition()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L588">588</a></td><td>Schema.</td></tr>
+        <tr><td class="sym"><code>create_bash_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L724">724</a></td><td>The AgentTool; applies the configured prefix.</td></tr>
+        <tr><td class="sym"><code>ShellSettings</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py">tau_coding/shell_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/shell_config.py#L18">18</a></td><td>Where that prefix comes from.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Choosing the right tool</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/tools/#choosing-the-right-tool">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>create_coding_tools()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L164">164</a></td><td>Order is read, write, edit, bash — and order is part of the prompt.</td></tr>
+        <tr><td class="sym"><code>ToolDefinition</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L96">96</a></td><td>Descriptions the model reads when choosing.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>ADR 0002 (<code>dev-notes/adr/0002-keep-tool-docs-hand-written.md</code>) records why this page is hand-written rather than generated from docstrings.</div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="configuration.html"><span class="dir">&larr; Previous</span>Configuration &amp; files</a>
+    <a class="next" href="architecture.html"><span class="dir">Next &rarr;</span>Architecture overview</a>
+  </nav>
+
+  <p class="foot">5 sections &middot; 15 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

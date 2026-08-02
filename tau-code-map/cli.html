@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Reference &nbsp;/&nbsp; page 12 of 20</p>
+    <h1>CLI</h1>
+    <p class="standfirst">Every flag and subcommand. One module.</p>
+    <a class="pagelink" href="https://twotimespi.dev/reference/cli/">https://twotimespi.dev/reference/cli/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Commands</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/cli/#commands">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>The default command.</td></tr>
+        <tr><td class="sym"><code>setup_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L103">103</a></td><td><code>tau setup</code></td></tr>
+        <tr><td class="sym"><code>providers_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L98">98</a></td><td><code>tau providers</code></td></tr>
+        <tr><td class="sym"><code>diagnostics.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/diagnostics.py">tau_coding/diagnostics.py</a></td><td>Environment reporting.</td></tr>
+        <tr><td class="sym"><code>updater.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/updater.py">tau_coding/updater.py</a></td><td><code>tau update</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Options</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/cli/#options">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>Every flag is a parameter here — the single source of truth.</td></tr>
+        <tr><td class="sym"><code>run_openai_tui()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L426">426</a></td><td>Where the parsed options are applied.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Provider setup options</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/reference/cli/#provider-setup-options">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ProviderSelection</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L372">372</a></td><td>Resolved provider and model.</td></tr>
+        <tr><td class="sym"><code>create_model_provider()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py">tau_coding/provider_runtime.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_runtime.py#L56">56</a></td><td>Builds the runtime provider.</td></tr>
+        <tr><td class="sym"><code>effective_catalog()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py">tau_coding/catalog_loader.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/catalog_loader.py#L133">133</a></td><td>The catalog those names resolve against.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="themes.html"><span class="dir">&larr; Previous</span>Themes</a>
+    <a class="next" href="slash-commands.html"><span class="dir">Next &rarr;</span>Slash commands</a>
+  </nav>
+
+  <p class="foot">3 sections &middot; 10 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

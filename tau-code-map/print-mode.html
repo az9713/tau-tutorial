@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print mode &amp; scripting — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Guides &nbsp;/&nbsp; page 9 of 20</p>
+    <h1>Print mode &amp; scripting</h1>
+    <p class="standfirst">Non-interactive Tau — one prompt in, text out. Same loop, different listener.</p>
+    <a class="pagelink" href="https://twotimespi.dev/guides/print-mode/">https://twotimespi.dev/guides/print-mode/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Basic use</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/print-mode/#basic-use">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>The <code>--print</code> branch.</td></tr>
+        <tr><td class="sym"><code>run_agent_loop()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L44">44</a></td><td>Unchanged — this is the point.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Output formats</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/print-mode/#output-formats">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>rendering/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/rendering/">tau_coding/rendering/</a></td><td>Plain-text and Rich renderers.</td></tr>
+        <tr><td class="sym"><code>_force_utf8_streams()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L74">74</a></td><td>Windows stdout fix; without it non-ASCII mangles.</td></tr>
+        <tr><td class="sym"><code>_is_utf8_encoding()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L67">67</a></td><td>The check behind it.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Choosing provider, model, and directory</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/print-mode/#choosing-provider-model-and-directory">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>Flags are parameters on this one function.</td></tr>
+        <tr><td class="sym"><code>ProviderSelection</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py">tau_coding/provider_config.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/provider_config.py#L372">372</a></td><td>The resolved provider/model.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Recording the session id</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/print-mode/#recording-the-session-id">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>SessionManager</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L98">98</a></td><td>Creates and names the session.</td></tr>
+        <tr><td class="sym"><code>validate_session_id()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L26">26</a></td><td>Ids you pass back in are validated.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Exit status</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/guides/print-mode/#exit-status">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>Typer exit codes are raised here.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="context.html"><span class="dir">&larr; Previous</span>Managing context</a>
+    <a class="next" href="extensions.html"><span class="dir">Next &rarr;</span>Extensions</a>
+  </nav>
+
+  <p class="foot">5 sections &middot; 10 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

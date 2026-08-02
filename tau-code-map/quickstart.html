@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; Use Tau &nbsp;/&nbsp; page 1 of 20</p>
+    <h1>Quickstart</h1>
+    <p class="standfirst">Install, authenticate, run. Every step here is CLI entry point plus credential storage.</p>
+    <a class="pagelink" href="https://twotimespi.dev/quickstart/">https://twotimespi.dev/quickstart/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>1. Install Tau</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#1-install-tau">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>pyproject.toml</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/pyproject.toml">pyproject.toml</a></td><td>Declares the <code>tau</code> console script and the <code>tau-ai</code> distribution name.</td></tr>
+        <tr><td class="sym"><code>version.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/version.py">tau_coding/version.py</a></td><td>The version string reported by <code>--version</code>.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Upgrade Tau</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#upgrade-tau">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>updater.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/updater.py">tau_coding/updater.py</a></td><td>Performs the in-place upgrade.</td></tr>
+        <tr><td class="sym"><code>update_check.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/update_check.py">tau_coding/update_check.py</a></td><td>Checks whether a newer release exists.</td></tr>
+        <tr><td class="sym"><code>_startup_update_notice()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L458">458</a></td><td>Prints the 'update available' line at launch.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>2. Connect a model</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#2-connect-a-model">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>setup_command()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L103">103</a></td><td>Backs <code>tau setup</code>.</td></tr>
+        <tr><td class="sym"><code>oauth_registry.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_registry.py">tau_coding/oauth_registry.py</a></td><td>Maps a provider to its login flow.</td></tr>
+        <tr><td class="sym"><code>oauth_device.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_device.py">tau_coding/oauth_device.py</a></td><td>Device-code flow.</td></tr>
+        <tr><td class="sym"><code>oauth_anthropic.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/oauth_anthropic.py">tau_coding/oauth_anthropic.py</a></td><td>Anthropic subscription login.</td></tr>
+        <tr><td class="sym"><code>credentials.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/credentials.py">tau_coding/credentials.py</a></td><td>Stores the resulting token.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>3. Start a session</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#3-start-a-session">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>Entry point; resolves provider and mode from flags.</td></tr>
+        <tr><td class="sym"><code>run_openai_tui()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L426">426</a></td><td>Builds the session and launches Textual.</td></tr>
+        <tr><td class="sym"><code>CodingSession</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L241">241</a></td><td>The session object everything hangs off.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>4. Come back later</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#4-come-back-later">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>SessionManager</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L98">98</a></td><td>Finds and loads prior sessions.</td></tr>
+        <tr><td class="sym"><code>validate_session_id()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L26">26</a></td><td>Guards the id before path use.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>One-shot mode</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#one-shot-mode">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>The <code>--print</code> branch. Same loop, different consumer.</td></tr>
+        <tr><td class="sym"><code>rendering/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/rendering/">tau_coding/rendering/</a></td><td>Non-TUI output rendering.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Where to go next</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/quickstart/#where-to-go-next">docs &#8599;</a>
+      </div>
+      <p class="nomap">No direct implementation. Navigation only — links to other docs pages. No implementation.</p>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="index.html"><span class="dir">&larr; Previous</span>All topics</a>
+    <a class="next" href="concepts.html"><span class="dir">Next &rarr;</span>Core concepts</a>
+  </nav>
+
+  <p class="foot">7 sections &middot; 17 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

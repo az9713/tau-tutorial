@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own frontend — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; How Tau works &nbsp;/&nbsp; page 20 of 20</p>
+    <h1>Build your own frontend</h1>
+    <p class="standfirst">Consume the event stream, render it however you like. The public surface is small enough to list in full.</p>
+    <a class="pagelink" href="https://twotimespi.dev/internals/custom-frontend/">https://twotimespi.dev/internals/custom-frontend/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Minimal event loop</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#minimal-event-loop">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>AgentHarness</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L61">61</a></td><td>Construct one.</td></tr>
+        <tr><td class="sym"><code>harness.prompt()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L152">152</a></td><td>Returns AsyncIterator[AgentEvent].</td></tr>
+        <tr><td class="sym"><code>harness.continue_()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L155">155</a></td><td>Resume without a new prompt.</td></tr>
+        <tr><td class="sym"><code>AgentEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py">tau_agent/events.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py#L75">75</a></td><td>The 10 events to switch on.</td></tr>
+        <tr><td class="sym"><code>TuiEventAdapter</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py">tau_coding/tui/adapter.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py#L19">19</a></td><td>The worked example — read this one.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Steering and follow-ups</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#steering-and-follow-ups">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>harness.steer()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L120">120</a></td><td>Mid-run injection, applied between turns.</td></tr>
+        <tr><td class="sym"><code>harness.follow_up()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L127">127</a></td><td>Applied after the run settles.</td></tr>
+        <tr><td class="sym"><code>clear_queues()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L134">134</a></td><td>Drop anything queued.</td></tr>
+        <tr><td class="sym"><code>queue_mode</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L213">213</a></td><td>All-at-once vs one-at-a-time draining.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Slash commands</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#slash-commands">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CommandRegistry</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L152">152</a></td><td>Reusable, but lives in tau_coding — not part of the portable core.</td></tr>
+        <tr><td class="sym"><code>CommandResult</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py">tau_coding/commands.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/commands.py#L94">94</a></td><td>What a handler returns.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>A custom frontend may implement its own command layer; nothing in tau_agent requires this one.</div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Restoring and switching sessions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#restoring-and-switching-sessions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>entries_from_json_lines()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py">tau_agent/session/jsonl.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py#L35">35</a></td><td>Rebuild history from disk.</td></tr>
+        <tr><td class="sym"><code>entries_by_id()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/tree.py">tau_agent/session/tree.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/tree.py#L12">12</a></td><td>Index for branch navigation.</td></tr>
+        <tr><td class="sym"><code>SessionManager</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py">tau_coding/session_manager.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_manager.py#L98">98</a></td><td>The app-level convenience wrapper.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Cancellation, pickers, keybindings</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#cancellation-pickers-keybindings">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CancellationToken</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py">tau_agent/provider.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py#L14">14</a></td><td>The Protocol the loop checks.</td></tr>
+        <tr><td class="sym"><code>SimpleCancellationToken</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L166">166</a></td><td>The harness's implementation.</td></tr>
+        <tr><td class="sym"><code>append_interrupted_tool_results()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L219">219</a></td><td>Call after an abort or the next request has dangling tool calls.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>What not to depend on</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/custom-frontend/#what-not-to-depend-on">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_coding/tui/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/">tau_coding/tui/</a></td><td>Textual internals are not a public API.</td></tr>
+        <tr><td class="sym"><code>MainViewHandle</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py">tau_coding/extensions/api.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/extensions/api.py#L156">156</a></td><td>Even extensions get a mediated handle, never the widget tree.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b><code>adapter.py</code> being 99 lines is the argument for this whole design.</div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="design-principles.html"><span class="dir">&larr; Previous</span>Design principles</a>
+    <a class="next" href="index.html"><span class="dir">Next &rarr;</span>Back to all topics</a>
+  </nav>
+
+  <p class="foot">6 sections &middot; 19 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

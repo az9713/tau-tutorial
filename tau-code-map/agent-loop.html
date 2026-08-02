@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent loop &amp; events — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; How Tau works &nbsp;/&nbsp; page 18 of 20</p>
+    <h1>The agent loop &amp; events</h1>
+    <p class="standfirst">The centre of the project, and the tightest doc-to-code correspondence in this chain.</p>
+    <a class="pagelink" href="https://twotimespi.dev/internals/agent-loop/">https://twotimespi.dev/internals/agent-loop/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>What the loop does</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/agent-loop/#what-the-loop-does">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>run_agent_loop()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L44">44</a></td><td>The whole loop.</td></tr>
+        <tr><td class="sym"><code>outer / inner while</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L85">85</a>, :<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L87">87</a></td><td>Outer handles follow-ups; inner runs turns.</td></tr>
+        <tr><td class="sym"><code>has_more_tools</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L141">141</a></td><td>The continue-or-stop decision.</td></tr>
+        <tr><td class="sym"><code>_assistant_events()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L189">189</a></td><td>12 provider events collapse to 3 agent events.</td></tr>
+        <tr><td class="sym"><code>_execute_tool_call()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L225">225</a></td><td>Hooks, cancellation, lookup, execute, result.</td></tr>
+        <tr><td class="sym"><code>_run_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L285">285</a></td><td>Catches Exception on purpose.</td></tr>
+        <tr><td class="sym"><code>_provider_context()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L171">171</a></td><td>Hides empty failed turns from the model.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>What the loop does not do</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/agent-loop/#what-the-loop-does-not-do">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>no rendering</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a></td><td>The loop yields events; it never formats output.</td></tr>
+        <tr><td class="sym"><code>no persistence</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L192">192</a></td><td><code>_notify()</code> broadcasts to listeners; saving is one of them.</td></tr>
+        <tr><td class="sym"><code>no permissions</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L240">240</a></td><td><code>before_tool_call</code> is a hook the app supplies.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>Event-first design</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/agent-loop/#event-first-design">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>AgentEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py">tau_agent/events.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py#L75">75</a></td><td>The 10 events a frontend consumes.</td></tr>
+        <tr><td class="sym"><code>AssistantMessageEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider_events.py">tau_agent/provider_events.py</a></td><td>The 12 a provider emits.</td></tr>
+        <tr><td class="sym"><code>canonicalize_provider_stream()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py">tau_ai/stream.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py#L88">88</a></td><td>Where the 12 are produced.</td></tr>
+        <tr><td class="sym"><code>_snapshot()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py">tau_ai/stream.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py#L40">40</a></td><td>Deep copy per event, so any single event can drive a redraw.</td></tr>
+        <tr><td class="sym"><code>AgentHarness._run()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L169">169</a></td><td>Calls the loop, notifies listeners, re-yields.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="architecture.html"><span class="dir">&larr; Previous</span>Architecture overview</a>
+    <a class="next" href="design-principles.html"><span class="dir">Next &rarr;</span>Design principles</a>
+  </nav>
+
+  <p class="foot">3 sections &middot; 15 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

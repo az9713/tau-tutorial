@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design principles — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; How Tau works &nbsp;/&nbsp; page 19 of 20</p>
+    <h1>Design principles</h1>
+    <p class="standfirst">The one page in this chain that is rationale rather than feature. Each section maps to places you can watch the principle being obeyed — not to a module that implements it.</p>
+    <a class="pagelink" href="https://twotimespi.dev/internals/design-principles/">https://twotimespi.dev/internals/design-principles/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Small layers beat magic</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#small-layers-beat-magic">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_agent/provider.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py">tau_agent/provider.py</a></td><td>32 lines, two Protocols — the whole provider contract.</td></tr>
+        <tr><td class="sym"><code>tau_coding/tui/adapter.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py">tau_coding/tui/adapter.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py#L19">19</a></td><td>99 lines for an entire frontend boundary.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>Events are the contract</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#events-are-the-contract">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>AgentEvent</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py">tau_agent/events.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/events.py#L75">75</a></td><td>Discriminated union — exhaustively matchable.</td></tr>
+        <tr><td class="sym"><code>_notify()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L192">192</a></td><td>Listeners are unprivileged; the TUI is just one.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>The core stays portable</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#the-core-stays-portable">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_agent/</code></td><td class="loc">tau_agent/</td><td>Zero imports of tau_ai or tau_coding.</td></tr>
+        <tr><td class="sym"><code>ModelProvider</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py">tau_agent/provider.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py#L20">20</a></td><td>A Protocol, so no provider code is depended on.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>Tools are ordinary typed functions</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#tools-are-ordinary-typed-functions">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>AgentTool</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/tools.py">tau_agent/tools.py</a></td><td>A frozen dataclass, not a class hierarchy.</td></tr>
+        <tr><td class="sym"><code>_run_tool()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L302">302</a></td><td><em>&ldquo;tools are an isolation boundary&rdquo;</em> — the bare except is justified in-source.</td></tr>
+        <tr><td class="sym"><code>ReadOperations</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py">tau_coding/tools.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tools.py#L59">59</a></td><td>Injected ops, so tests need no filesystem.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Sessions are durable and inspectable</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#sessions-are-durable-and-inspectable">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>entry_to_json_line()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py">tau_agent/session/jsonl.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py#L19">19</a></td><td>Plain JSONL you can read with any tool.</td></tr>
+        <tr><td class="sym"><code>_migrate_session_entry()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py">tau_agent/session/jsonl.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/session/jsonl.py#L45">45</a></td><td>Old sessions keep opening.</td></tr>
+        <tr><td class="sym"><code>export_session_html()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py">tau_coding/session_export.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session_export.py#L78">78</a></td><td>Inspectable by a human, too.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Small product divergences are explicit</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#small-product-divergences-are-explicit">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>_provider_context()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L171">171</a></td><td>Durable history and model context are deliberately different.</td></tr>
+        <tr><td class="sym"><code>_finish_reason()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py">tau_ai/stream.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py#L80">80</a></td><td>Vendor stop reasons normalized to three.</td></tr>
+        <tr><td class="sym"><code>dev-notes/adr/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/dev-notes/adr/">dev-notes/adr/</a></td><td>Divergences that needed a decision are recorded as ADRs.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">07</span>Documentation follows implementation</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/design-principles/#documentation-follows-implementation">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>ADR 0002</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/dev-notes/adr/0002-keep-tool-docs-hand-written.md">dev-notes/adr/0002-keep-tool-docs-hand-written.md</a></td><td>Records why tool docs stay hand-written.</td></tr>
+        <tr><td class="sym"><code>self_docs.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/self_docs.py">tau_coding/self_docs.py</a></td><td>Docs bundled into the package point back at website/content/.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>This principle is also the one most easily broken — three drift findings were fixed in commit <code>d9d5a02</code>, including a dependency arrow drawn backwards.</div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="agent-loop.html"><span class="dir">&larr; Previous</span>The agent loop &amp; events</a>
+    <a class="next" href="custom-frontend.html"><span class="dir">Next &rarr;</span>Build your own frontend</a>
+  </nav>
+
+  <p class="foot">7 sections &middot; 17 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>

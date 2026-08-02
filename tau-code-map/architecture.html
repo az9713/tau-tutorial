@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture overview — Tau docs to code</title>
+<link rel="stylesheet" href="assets/map.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="index.html">&#8942; docs &rarr; code</a> &nbsp;/&nbsp; How Tau works &nbsp;/&nbsp; page 17 of 20</p>
+    <h1>Architecture overview</h1>
+    <p class="standfirst">Three packages and the boundary between them. This page maps to package structure more than to individual modules.</p>
+    <a class="pagelink" href="https://twotimespi.dev/internals/architecture/">https://twotimespi.dev/internals/architecture/ &#8599;</a>
+  </header>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">01</span>Three packages</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#three-packages">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_agent/</code></td><td class="loc">15 files, 1,752 ln</td><td>The portable brain.</td></tr>
+        <tr><td class="sym"><code>tau_ai/</code></td><td class="loc">17 files, 4,891 ln</td><td>Provider adapters.</td></tr>
+        <tr><td class="sym"><code>tau_coding/</code></td><td class="loc">58 files, 29,771 ln</td><td>The application — 82% of the codebase.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">02</span>tau_ai — talking to models</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#tauai--talking-to-models">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_ai/anthropic.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/anthropic.py">tau_ai/anthropic.py</a></td><td>Anthropic Messages transport.</td></tr>
+        <tr><td class="sym"><code>tau_ai/openai_compatible.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/openai_compatible.py">tau_ai/openai_compatible.py</a></td><td>Chat-completions and responses APIs.</td></tr>
+        <tr><td class="sym"><code>canonicalize_provider_stream()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py">tau_ai/stream.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/stream.py#L88">88</a></td><td>Vendor stream to canonical events.</td></tr>
+        <tr><td class="sym"><code>tau_ai/fake.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/fake.py">tau_ai/fake.py</a></td><td>Scripted provider so tests never hit a network.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">03</span>tau_agent — the portable brain</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#tauagent--the-portable-brain">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>run_agent_loop()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py">tau_agent/loop.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/loop.py#L44">44</a></td><td>The loop.</td></tr>
+        <tr><td class="sym"><code>AgentHarness</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py">tau_agent/harness.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/harness.py#L61">61</a></td><td>State and queues.</td></tr>
+        <tr><td class="sym"><code>ModelProvider</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py">tau_agent/provider.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_agent/provider.py#L20">20</a></td><td>The contract tau_ai implements.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">04</span>tau_coding — the coding application</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#taucoding--the-coding-application">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>CodingSession</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py">tau_coding/session.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/session.py#L241">241</a></td><td>Assembles provider, tools, prompt.</td></tr>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>Entry point.</td></tr>
+        <tr><td class="sym"><code>tui/</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/">tau_coding/tui/</a></td><td>One frontend.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">05</span>Dependency direction</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#dependency-direction">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>tau_ai/provider.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/provider.py">tau_ai/provider.py</a></td><td>A 5-line re-export of tau_agent's contract.</td></tr>
+        <tr><td class="sym"><code>tau_ai/events.py</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_ai/events.py">tau_ai/events.py</a></td><td>Re-exports the 12 assistant stream events.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>Real direction is <code>tau_coding &rarr; tau_ai &rarr; tau_agent</code>: tau_agent imports tau_ai zero times, while tau_ai imports tau_agent in 13 of 17 files. The docs drew this backwards until commit <code>d9d5a02</code>.</div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2><span class="hash">06</span>Why the boundary matters</h2>
+        <a class="anchorlink" href="https://twotimespi.dev/internals/architecture/#why-the-boundary-matters">docs &#8599;</a>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Symbol</th><th>Location</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td class="sym"><code>TuiEventAdapter</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py">tau_coding/tui/adapter.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/tui/adapter.py#L19">19</a></td><td>The TUI consumer, 99 lines.</td></tr>
+        <tr><td class="sym"><code>main()</code></td><td class="loc"><a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py">tau_coding/cli.py</a>:<a class="src" href="https://github.com/huggingface/tau/blob/720a73004a399e81bfb9951a84f757200238b9c4/src/tau_coding/cli.py#L136">136</a></td><td>The print-mode consumer.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="secnote"><b>Worth knowing</b>Two frontends, zero loop changes. That is the claim, and this is the evidence.</div>
+    </section>
+
+  <nav class="prevnext">
+    <a class="prev" href="tools.html"><span class="dir">&larr; Previous</span>Built-in tools</a>
+    <a class="next" href="agent-loop.html"><span class="dir">Next &rarr;</span>The agent loop &amp; events</a>
+  </nav>
+
+  <p class="foot">6 sections &middot; 17 symbols &middot; every path and line links to
+  <a href="https://github.com/huggingface/tau/tree/720a73004a399e81bfb9951a84f757200238b9c4">huggingface/tau @ 720a730</a> (Tau 0.3.5)</p>
+
+</div>
+</body>
+</html>
