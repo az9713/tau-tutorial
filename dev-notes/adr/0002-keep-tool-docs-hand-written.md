@@ -4,13 +4,17 @@ title: "ADR 0002 — Keep built-in tool docs hand-written for now"
 
 ## Status
 
-Accepted.
+Accepted. Amended after the docs migration: this ADR originally referenced
+`docs/03-tools.md` and a MkDocs build. The user-facing docs have since moved to
+the Hugo site under `website/content/`, and the tool page is now
+`website/content/reference/tools.md`. Paths and build commands below have been
+updated to match; the decision itself is unchanged.
 
 ## Context
 
 The built-in coding tools in `src/tau_coding/tools.py` have detailed Python
 docstrings, and Tau also has beginner-friendly tool documentation in
-`docs/03-tools.md`.
+`website/content/reference/tools.md`.
 
 This creates some duplication. A generated API reference, for example through
 `mkdocstrings`, could reduce drift between code and documentation by rendering
@@ -26,9 +30,9 @@ Tau's docs currently serve two different audiences:
 
 ## Decision
 
-Keep `docs/03-tools.md` as the source of truth for user-facing built-in tool
+Keep `website/content/reference/tools.md` as the source of truth for user-facing built-in tool
 behavior for now. Keep the Python docstrings as contributor-facing API
-documentation, but do not add generated API pages to the MkDocs build yet.
+documentation, but do not add generated API pages to the Hugo build yet.
 
 Generated API documentation can be added later if Tau needs a formal API
 reference. When that happens, it should supplement the conceptual docs rather
@@ -62,15 +66,15 @@ should:
 - live under a separate API Reference section
 - include `ToolDefinition`, `create_coding_tools()`, and individual factory
   functions such as `create_read_tool_definition()`
-- avoid replacing `docs/03-tools.md`
+- avoid replacing `website/content/reference/tools.md`
 - keep examples and behavior notes in hand-written conceptual pages
-- run in `mkdocs build --strict` without importing provider configuration,
+- run in `hugo --minify` without importing provider configuration,
   reading user files, or requiring optional runtime setup
 
 ## Consequences
 
 - Tool behavior changes must update both relevant docstrings and
-  `docs/03-tools.md` when the user-visible contract changes.
+  `website/content/reference/tools.md` when the user-visible contract changes.
 - CI stays simple because the docs build remains markdown-only.
 - A future generated API reference can be introduced as a separate docs feature
   without changing the current user docs structure.

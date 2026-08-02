@@ -16,7 +16,7 @@ Preserve Pi's core separation of concerns:
 
 ```text
 AgentHarness = reusable agent brain
-AgentSession = coding-agent environment
+CodingSession = coding-agent environment
 TUI = one possible frontend
 ```
 

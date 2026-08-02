@@ -32,12 +32,14 @@ shape of a coding-agent system without starting from a giant production
 codebase.
 
 ```text
-tau_coding  →  tau_agent  →  tau_ai
+tau_coding  →  tau_ai  →  tau_agent
 ```
 
 - `tau_ai` translates model providers into Tau's provider-neutral stream.
 - `tau_agent` owns the portable brain: messages, tools, events, loop, harness,
-  and session primitives.
+  and session primitives. It also owns the provider contract that `tau_ai`
+  implements, so it sits at the bottom of the import graph and depends on
+  neither of the other packages.
 - `tau_coding` wraps the brain as a real coding app: CLI, TUI, file/shell tools,
   provider config, project instructions, skills, and on-disk sessions.
 

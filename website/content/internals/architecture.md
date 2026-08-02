@@ -10,7 +10,7 @@ paths, or rendering. Everything app-specific wraps around it.
 ## Three packages
 
 ```text
-tau_coding  →  tau_agent  →  tau_ai
+tau_coding  →  tau_ai  →  tau_agent
 ```
 
 ### `tau_ai` — talking to models
@@ -26,6 +26,10 @@ Owns the reusable agent core: messages, tools, events, the
 must **not** import CLI, Rich, Textual, or resource-loading code. That's what
 keeps it portable.
 
+It also owns the *provider contract* — `ModelProvider` and the assistant stream
+events — which `tau_ai` imports and implements. So `tau_agent` sits at the
+bottom of the import graph, depending on neither of the other packages.
+
 ### `tau_coding` — the coding application
 
 Owns everything that makes Tau a *coding agent you run*: the CLI, the built-in
@@ -36,7 +40,7 @@ Textual TUI.
 
 ## Dependency direction
 
-Dependencies only point one way: `tau_coding → tau_agent → tau_ai`. UI code
+Dependencies only point one way: `tau_coding → tau_ai → tau_agent`. UI code
 *consumes* events; the core never reaches up to render anything. In one line:
 
 ```text
