@@ -805,6 +805,87 @@ __all__ = [<span class="c-str">"CancellationToken"</span>, <span class="c-str">"
 
     </div>
 
+    <h3>Five dialects, one vocabulary</h3>
+    <p>
+      Stage 1 → 2 is where the vendor differences actually die. Five adapters parse five wire
+      formats, and every one of them ends the same way — a call to
+      <code>canonicalize_provider_stream()</code>:
+      <code>anthropic.py:104</code>, <code>google.py:78</code>, <code>mistral.py:78</code>,
+      <code>openai_compatible.py:103</code>, <code>openai_codex.py:147</code>. There is no second
+      path. <code>ModelProvider.stream_response()</code> is the only public surface, and it can
+      only return canonical events.
+    </p>
+    <p>
+      The differences the adapters absorb are larger than they look. Every provider streams
+      reasoning tokens; no two mark them the same way:
+    </p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Adapter</th><th>How reasoning is marked on the wire</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>anthropic.py</code></td>
+          <td>A typed frame. <code>content_block_delta</code> carries <code>delta.type</code> — <code>"text_delta"</code> or <code>"thinking_delta"</code>. Unambiguous, but a third type, <code>signature_delta</code>, is <em>not</em> emitted: it is concatenated into a signature string for replay.</td>
+          <td class="num">:245–276</td>
+        </tr>
+        <tr>
+          <td><code>google.py</code></td>
+          <td>No frame types at all. The adapter walks <code>candidates[0].content.parts</code> and decides from a boolean flag — <code>part["thought"] is True</code> means reasoning, otherwise it is output text. Same field, <code>text</code>, either way.</td>
+          <td class="num">:224–251</td>
+        </tr>
+        <tr>
+          <td><code>openai_compatible.py</code><br><span class="stage-where">chat completions</span></td>
+          <td>Providers disagree on the field <em>name</em>. <code>_thinking_delta()</code> probes three in order — <code>reasoning_content</code>, <code>reasoning</code>, <code>thinking</code> — takes the first non-empty one, and remembers <em>which name won</em> as the block's signature.</td>
+          <td class="num">:1231</td>
+        </tr>
+        <tr>
+          <td><code>openai_compatible.py</code><br><span class="stage-where">responses API</span></td>
+          <td>Typed again, but different names: <code>response.output_text.delta</code> and <code>response.refusal.delta</code> both become text; <code>response.reasoning_summary_text.delta</code> and <code>response.reasoning_text.delta</code> both become thinking.</td>
+          <td class="num">:482–497</td>
+        </tr>
+        <tr>
+          <td><code>mistral.py</code></td>
+          <td>Nested two deep. <code>delta.content</code> may be a plain string <em>or</em> a list of typed parts; a <code>{"type": "thinking"}</code> part's payload may itself be a string <em>or</em> another list of <code>{text}</code> parts.</td>
+          <td class="num">:498–515</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p>
+      All five collapse to two events — <code>ProviderTextDeltaEvent</code> and
+      <code>ProviderThinkingDeltaEvent</code>. Nothing downstream of
+      <code>_provider_events.py</code> can tell which vendor produced them.
+    </p>
+
+    <h3>What else the bridge erases</h3>
+    <p>
+      Beyond block bracketing, <code>canonicalize_provider_stream()</code> normalizes three more
+      things that vendors disagree on:
+    </p>
+    <ul>
+      <li>
+        <strong>Stop reasons collapse to three values.</strong> <code>_finish_reason()</code>
+        (<code>stream.py:80</code>) maps <code>tool_calls</code> / <code>tool_use</code> /
+        <code>toolUse</code> → <code>toolUse</code>; <code>length</code> / <code>max_tokens</code> /
+        <code>MAX_TOKENS</code> / <code>incomplete</code> → <code>length</code>; everything else →
+        <code>stop</code>. Presence of tool calls wins outright, whatever the vendor said.
+      </li>
+      <li>
+        <strong>Retries never surface.</strong> <code>ProviderRetryEvent</code> is dropped at the
+        boundary (<code>stream.py:107</code>) with the comment <em>"retries are provider-internal at
+        the Pi AI boundary."</em> HTTP flakiness is the adapter's problem; the agent loop never
+        learns a request was attempted twice.
+      </li>
+      <li>
+        <strong>Replay metadata is grafted back by position.</strong> Because the streamed block
+        order wins over the parser's final message, signatures would be lost.
+        <code>_copy_replay_metadata()</code> (<code>stream.py:66</code>) zips the parser's thinking
+        and text blocks against the streamed ones and copies <code>thinking_signature</code>,
+        <code>redacted</code>, and <code>text_signature</code> across — order preserved, replay data
+        intact.
+      </li>
+    </ul>
+
     <h3>The block-switching trick</h3>
     <p>
       A model can interleave thinking, text, and tool calls in one response. Stage 3 tracks two
